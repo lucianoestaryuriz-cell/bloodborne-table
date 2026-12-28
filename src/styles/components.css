@@ -16,3 +16,30 @@ main { padding: 2rem clamp(1rem, 4vw, 3rem); min-width: 0; }
   .menu { border-right: 0; border-bottom: 1px solid var(--ouro); box-shadow: none; }
   .menu ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: .25rem; }
 }
+.painel-simples { outline: 0; border-color: rgb(184 154 90 / 45%); }
+.janela { max-width: 56rem; border: 3px double var(--ouro); background: var(--noite); }
+.janela > header { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: space-between; align-items: center; padding: .75rem 1rem; border-bottom: 1px solid var(--ouro); background: var(--vinho); }
+.janela > header h2 { margin: 0; color: var(--pergaminho); }
+.janela-corpo { max-height: 70vh; overflow: auto; padding: 1rem; }
+.botao, .abas button { font: inherit; color: var(--pergaminho); background: var(--ardosia); border: 1px solid var(--ouro); padding: .35rem .9rem; cursor: pointer; }
+.abas { display: flex; flex-wrap: wrap; gap: .25rem; border-bottom: 1px solid var(--ouro); }
+.abas button { border-bottom: 0; }
+.abas button[aria-selected='true'] { background: var(--vinho); }
+.aba-conteudo { padding-top: 1.25rem; }
+.grade { display: grid; grid-template-columns: minmax(0, 14rem) minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+.campo { display: grid; gap: .2rem; margin-bottom: .9rem; }
+.campo :is(input, select, textarea) { width: 100%; font: inherit; color: var(--pergaminho); background: var(--noite); border: 1px solid var(--bruma); padding: .4rem .6rem; }
+.campo [aria-invalid] { border-color: #e58b8b; }
+.campo small { color: var(--bruma); }
+.campo .erro { color: #f0a4a4; }
+.atributo { display: inline-grid; justify-items: center; min-width: 9rem; margin-bottom: 1rem; padding: .5rem 1rem; border: 3px double var(--ouro); }
+.atributo strong { font-size: 2.25rem; line-height: 1.1; color: var(--ouro); }
+.recurso [role='meter'] { height: .8rem; border: 1px solid var(--ouro); background: var(--noite); }
+.recurso i { display: block; height: 100%; background: #8e2435; }
+.imagem { border: 3px double var(--ouro); overflow: hidden; }
+.imagem-retrato { aspect-ratio: 3 / 4; max-width: 14rem; }
+.imagem-paisagem { aspect-ratio: 16 / 9; }
+.imagem img { width: 100%; height: 100%; object-fit: cover; }
+.imagem > div { height: 100%; display: grid; place-content: center; justify-items: center; color: var(--bruma); }
+.imagem span { font-size: 2.5rem; color: var(--ouro); }
+@media (max-width: 40rem) { .grade { grid-template-columns: 1fr; } }

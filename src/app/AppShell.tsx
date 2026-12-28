@@ -2,9 +2,9 @@ import { useEffect, useRef, type ReactNode } from 'react';
 import { SideMenu } from './SideMenu';
 import { sections, type SectionId } from './sections';
 
-export function AppShell({ current, children }: { current: SectionId; children: ReactNode }) {
+export function AppShell({ current, children }: { current: SectionId | 'demo'; children: ReactNode }) {
   const main = useRef<HTMLElement>(null);
-  const title = sections.find((s) => s.id === current)!.label;
+  const title = sections.find((s) => s.id === current)?.label ?? 'Componentes (desenvolvimento)';
 
   useEffect(() => {
     document.title = `${title} | Bloodborne Table`;

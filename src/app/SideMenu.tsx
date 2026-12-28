@@ -1,6 +1,6 @@
 import { sections, type SectionId } from './sections';
 
-export function SideMenu({ current }: { current: SectionId }) {
+export function SideMenu({ current }: { current: SectionId | 'demo' }) {
   return (
     <nav className="menu" aria-label="Menu principal">
       <p className="marca">Bloodborne Table<small>Mesa do mestre</small></p>

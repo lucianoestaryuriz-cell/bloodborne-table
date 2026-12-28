@@ -18,3 +18,5 @@ npm run dev
 ```
 
 Validação: `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`.
+
+Demonstração dos componentes (só com `npm run dev`): acrescente `#/dev/componentes` ao endereço.
