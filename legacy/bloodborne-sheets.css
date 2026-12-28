@@ -1,0 +1,53 @@
+.bloodborne.bb-sheet{--ink:#0b0a0a;--slab:#141211;--bone:#ded2bd;--gold:#8f7a55;--gold-hi:#bda678;--blood:#6d1218;--ash:#7894a8;
+ --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .45 0 0 0 0 .4 0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+ font-family:"EB Garamond",Palatino,Georgia,serif;font-size:15px;border:3px double var(--gold);box-shadow:0 0 0 4px #000,0 18px 50px #000}
+.bloodborne.bb-sheet .window-content{background:var(--noise),var(--ink);color:var(--bone)}
+.bloodborne .window-content :is(h1,h3,legend,.bb-kind,.tabs a,.bb-attr label,.bb-mod,input.bb-name){font-family:"EB Garamond",Palatino,Georgia,serif;font-variant:small-caps}
+.bloodborne .window-content .bb-header{min-height:0;padding:10px 16px;background:linear-gradient(90deg,#0b0a0af2,#0b0a0a99),var(--bb-banner,none) center 30%/cover;border-bottom:1px solid var(--gold)}
+.bloodborne .bb-brand{font:400 32px/1 "EB Garamond",Georgia,serif;text-align:center}
+.bloodborne .bb-brand small{display:block;font-size:14px;letter-spacing:.4em;color:var(--gold-hi)}
+.bloodborne .window-content .bb-header .bb-vitals{justify-content:flex-end;margin:0}
+.bloodborne .window-content nav.tabs{gap:4px;padding:0 10px;background:#090808;border-bottom:1px solid var(--gold)}
+.bloodborne .window-content nav.tabs a{flex:1 0 auto;text-align:center;margin-top:6px;padding:7px 10px;font-size:16px;color:var(--bone);background:var(--noise),var(--slab);border:1px solid #5c5039;border-bottom:0}
+.bloodborne .window-content nav.tabs a.active{background:linear-gradient(#7d161d,#3b090d);border-color:var(--gold-hi);color:#fff}
+.bloodborne .window-content h3{color:var(--bone);font-size:20px;font-weight:400;border-bottom:1px solid #5c5039;margin:4px 0 8px}
+.bloodborne .bb-panel,.bloodborne .bb-resource,.bloodborne .bb-attr,.bloodborne .bb-inventory,.bloodborne .bb-rich{
+ background:var(--noise),var(--slab);border:1px solid #6b5b40;outline:1px solid #000;box-shadow:inset 0 0 0 3px #0b0a0a,inset 0 0 0 4px #463c2b,inset 0 0 24px #000;padding:12px}
+.bloodborne .bb-panel{position:relative;min-width:0}
+.bloodborne .bb-panel::before,.bloodborne .bb-panel::after{content:"◆";position:absolute;left:50%;translate:-50%;color:var(--gold);background:var(--ink);padding:0 8px;font-size:10px;line-height:10px}
+.bloodborne .bb-panel::before{top:-5px}.bloodborne .bb-panel::after{bottom:-5px}
+.bloodborne .bb-inventory,.bloodborne .bb-rich{margin-bottom:12px}
+.bloodborne .window-content :is(input[type=text],input[type=number],textarea),.bloodborne .bb-rich prose-mirror{background:#090808;color:var(--bone);border:1px solid #574b36;font-family:inherit;font-size:16px}
+.bloodborne .window-content :is(input,textarea):disabled{background:transparent;border-color:transparent transparent #463c2b;color:var(--bone);-webkit-text-fill-color:var(--bone)}
+.bloodborne .window-content :is(input,textarea,button):focus-visible,.bloodborne .window-content nav a:focus-visible{outline:2px solid var(--gold-hi)}
+.bloodborne .bb-field>span,.bloodborne .bb-resource legend{color:var(--gold-hi);text-transform:none;font-variant:small-caps;font-size:16px}
+.bloodborne .bb-readtext,.bloodborne .bb-item-row{background:#0d0c0c;border-left:2px solid var(--blood)}
+.bloodborne .bb-item-name{color:var(--bone)}.bloodborne :is(.bb-item-cat,.bb-empty,.bb-note){color:#a2988a}
+.bloodborne .bb-mod{color:var(--bone)}
+.bloodborne .window-content .bb-table thead{background:var(--blood)}
+.bloodborne .bb-table tbody tr:nth-child(even){background:#ffffff08}.bloodborne .bb-table th{font-weight:400}
+.bloodborne .window-content button{background:var(--blood);border-color:var(--gold);color:var(--bone)}
+
+.bloodborne .bb-dash{display:grid;gap:10px;grid-template-columns:minmax(0,1fr);margin-bottom:14px}
+.bloodborne .bb-col{display:flex;flex-direction:column;gap:10px;min-width:0}
+.bloodborne .window-content .bb-dash .bb-portrait{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:0;border:1px solid var(--gold);flex:none}
+.bloodborne .window-content .bb-dash .bb-name{font-size:23px;text-align:center;color:var(--bone);background:transparent;border:0;border-bottom:1px solid #6b5b40;margin:8px 0}
+.bloodborne .bb-line{display:grid;grid-template-columns:88px minmax(0,1fr);align-items:center;gap:6px;margin:3px 0}
+.bloodborne .bb-line>span{color:var(--gold-hi);font-variant:small-caps;font-size:16px}
+.bloodborne .bb-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:center}
+.bloodborne .bb-pool{display:flex;justify-content:center;align-items:center;gap:4px;font-size:24px}
+.bloodborne .window-content .bb-dash input[type=number]{width:54px;text-align:center}
+.bloodborne .bb-meter{height:9px;border:1px solid #6b5b40;background:#000;margin-top:5px}
+.bloodborne .bb-meter i{display:block;height:100%;background:#9c1f27}.bloodborne .bb-meter.pe i{background:var(--ash)}
+.bloodborne .bb-stat,.bloodborne .bb-skill{display:grid;align-items:center;gap:8px;border-bottom:1px solid #2f2921;padding:3px 0}
+.bloodborne .bb-stat{grid-template-columns:18px minmax(0,1fr) 62px 36px;font-size:18px}
+.bloodborne .bb-skill{grid-template-columns:14px minmax(0,1fr) 46px 46px}
+.bloodborne .window-content .bb-skill input{width:100%!important;height:24px;padding:0}
+.bloodborne .bb-sigil{color:var(--gold);font-size:11px}
+.bloodborne .window-content .bb-dash textarea{min-height:30px;height:30px}
+.bloodborne .bb-slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:6px}
+.bloodborne .bb-slot{aspect-ratio:1;border:1px solid #6b5b40;background:#090808;box-shadow:inset 0 0 14px #000;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;text-align:center;overflow:hidden}
+.bloodborne .window-content .bb-slot img{width:36px;height:36px;border:0}
+@container (min-width:600px){.bloodborne .bb-dash{grid-template-columns:repeat(2,minmax(0,1fr))}.bloodborne .bb-bottom{grid-column:1/-1}}
+@container (min-width:880px){.bloodborne .bb-dash{grid-template-columns:minmax(0,27fr) minmax(0,40fr) minmax(0,33fr)}}
+.bloodborne .bb-bottom{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}

@@ -1,0 +1,23 @@
+# Material privado: originais, imagens, capturas, referências
+/local/
+# Backups e bancos exportados
+/backups/
+*.bbtable
+# Imagens (liberar uma a uma em public/, com "git add -f", após decidir)
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.bmp
+*.avif
+*.psd
+*.zip
+# Projeto (etapas seguintes)
+node_modules/
+dist/
+coverage/
+*.log
+.env*
+Thumbs.db
+desktop.ini
