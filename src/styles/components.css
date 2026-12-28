@@ -1,0 +1,18 @@
+.shell { display: grid; grid-template-columns: 17rem 1fr; min-height: 100vh; }
+.menu { padding: 1.5rem 1rem; border-right: 1px solid var(--ouro); box-shadow: inset -5px 0 0 var(--noite), inset -6px 0 0 rgb(184 154 90 / 40%); }
+.marca { margin: 0 0 1.5rem; font-size: 1.5rem; color: var(--ouro); line-height: 1.2; }
+.marca small { display: block; font-size: 1rem; color: var(--bruma); }
+.menu ul { list-style: none; margin: 0; padding: 0; }
+.menu a { display: block; padding: .45rem .75rem; color: var(--pergaminho); text-decoration: none; border: 1px solid transparent; }
+.menu a:hover { border-color: rgb(184 154 90 / 50%); }
+.menu a[aria-current='page'] { background: var(--vinho); border-color: var(--ouro); }
+main { padding: 2rem clamp(1rem, 4vw, 3rem); min-width: 0; }
+.painel { max-width: 46rem; padding: 1.5rem; background: rgb(18 23 32 / 80%); border: 1px solid var(--ouro); outline: 1px solid rgb(184 154 90 / 35%); outline-offset: 4px; }
+.painel p { margin: 0; }
+.pular { position: absolute; left: 1rem; top: -10rem; z-index: 1; font: inherit; padding: .5rem 1rem; background: var(--vinho); color: var(--pergaminho); border: 1px solid var(--ouro); }
+.pular:focus { top: 1rem; }
+@media (max-width: 48rem) {
+  .shell { grid-template-columns: 1fr; align-content: start; }
+  .menu { border-right: 0; border-bottom: 1px solid var(--ouro); box-shadow: none; }
+  .menu ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: .25rem; }
+}

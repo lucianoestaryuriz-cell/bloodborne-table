@@ -1,6 +1,6 @@
 # Bloodborne Table
 
-Etapa atual: **0, preservação e referência**.
+Etapa atual: **1, Bloco 1** (base visual, menu e modificador).
 
 - `local/`: material privado (originais, imagens, capturas, referências). Não entra no Git: faça cópia separada.
 - `legacy/`: V2 sem o banner. Abra o HTML no navegador.
@@ -9,3 +9,12 @@ Etapa atual: **0, preservação e referência**.
 
 Depois de clonar o repositório, ative a proteção: `git config core.hooksPath .githooks`.
 A proteção não reconhece imagens privadas em SVG ou convertidas em outro formato de texto. Revise `git status` antes de cada commit.
+
+## Instalar e executar (Windows, Node 22.22.2+, 24.15+ ou 26+)
+
+```
+npm ci
+npm run dev
+```
+
+Validação: `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`.
