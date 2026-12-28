@@ -6,7 +6,13 @@ export function AppShell({ current, children }: { current: SectionId | 'demo'; c
   const main = useRef<HTMLElement>(null);
   const title = sections.find((s) => s.id === current)?.label ?? 'Componentes (desenvolvimento)';
 
+  const heading = useRef<HTMLHeadingElement>(null);
+  const previous = useRef(title);
+
   useEffect(() => {
+    // Só ao trocar de seção: a primeira abertura não move o foco.
+    if (previous.current !== title) heading.current?.focus();
+    previous.current = title;
     document.title = `${title} | Bloodborne Table`;
   }, [title]);
 
@@ -18,7 +24,7 @@ export function AppShell({ current, children }: { current: SectionId | 'demo'; c
       </button>
       <SideMenu current={current} />
       <main ref={main} tabIndex={-1}>
-        <h1>{title}</h1>
+        <h1 ref={heading} tabIndex={-1}>{title}</h1>
         {children}
       </main>
     </div>

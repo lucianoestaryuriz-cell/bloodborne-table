@@ -5,5 +5,5 @@ export default defineConfig({
   plugins: [react()],
   base: './',
   publicDir: false,
-  test: { environment: 'jsdom', include: ['tests/**/*.test.{ts,tsx}'], setupFiles: 'tests/setup.ts' },
+  test: { environment: 'jsdom', css: { include: /fonts\.css/ }, include: ['tests/**/*.test.{ts,tsx}'], setupFiles: 'tests/setup.ts' },
 });

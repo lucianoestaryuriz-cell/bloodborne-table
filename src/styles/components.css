@@ -35,7 +35,7 @@ main { padding: 2rem clamp(1rem, 4vw, 3rem); min-width: 0; }
 .atributo { display: inline-grid; justify-items: center; min-width: 9rem; margin-bottom: 1rem; padding: .5rem 1rem; border: 3px double var(--ouro); }
 .atributo strong { font-size: 2.25rem; line-height: 1.1; color: var(--ouro); }
 .recurso [role='meter'] { height: .8rem; border: 1px solid var(--ouro); background: var(--noite); }
-.recurso i { display: block; height: 100%; background: #8e2435; }
+.recurso i { display: block; height: 100%; background: var(--barra); }
 .imagem { border: 3px double var(--ouro); overflow: hidden; }
 .imagem-retrato { aspect-ratio: 3 / 4; max-width: 14rem; }
 .imagem-paisagem { aspect-ratio: 16 / 9; }

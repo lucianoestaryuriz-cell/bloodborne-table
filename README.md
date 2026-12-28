@@ -1,6 +1,6 @@
 # Bloodborne Table
 
-Etapa atual: **1, Bloco 1** (base visual, menu e modificador).
+Etapa atual: **1, Bloco 3** (revisão e fechamento da base).
 
 - `local/`: material privado (originais, imagens, capturas, referências). Não entra no Git: faça cópia separada.
 - `legacy/`: V2 sem o banner. Abra o HTML no navegador.
@@ -20,3 +20,5 @@ npm run dev
 Validação: `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`.
 
 Demonstração dos componentes (só com `npm run dev`): acrescente `#/dev/componentes` ao endereço.
+
+Componentes em `src/ui/`: SheetWindow, Panel, Tabs, campos, medidores, ImageSlot e ErrorBoundary.

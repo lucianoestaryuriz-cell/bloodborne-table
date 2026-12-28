@@ -12,15 +12,23 @@ export function Demo() {
   const [life, setLife] = useState('18');
   const reopen = useRef<HTMLButtonElement>(null);
 
+  const sheet = useRef<HTMLDivElement>(null);
+  const wasClosed = useRef(false);
+
   useEffect(() => {
-    if (!open) reopen.current?.focus();
+    if (!open) {
+      wasClosed.current = true;
+      reopen.current?.focus();
+    } else if (wasClosed.current) {
+      sheet.current?.querySelector<HTMLElement>('.janela-corpo')?.focus();
+    }
   }, [open]);
 
-  if (!open) {
-    return <button ref={reopen} type="button" className="botao" onClick={() => setOpen(true)}>Abrir ficha</button>;
-  }
-
+  // A ficha fica escondida, e não desmontada, para não perder o que foi digitado.
   return (
+    <>
+    {!open && <button ref={reopen} type="button" className="botao" onClick={() => setOpen(true)}>Abrir ficha</button>}
+    <div ref={sheet} hidden={!open}>
     <SheetWindow title="Ficha de demonstração" onClose={() => setOpen(false)}>
       <Tabs label="Seções da ficha" tabs={[
         { id: 'identidade', label: 'Identidade', content: (
@@ -49,5 +57,7 @@ export function Demo() {
         { id: 'imagens', label: 'Imagens', content: <ImageSlot alt="Paisagem de exemplo" shape="paisagem" /> },
       ]} />
     </SheetWindow>
+    </div>
+    </>
   );
 }

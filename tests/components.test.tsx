@@ -19,7 +19,7 @@ describe('componentes', () => {
     render(<SheetWindow title="Ficha" onClose={close}><input aria-label="x" /></SheetWindow>);
     await user.click(screen.getByRole('button', { name: 'Fechar ficha' }));
     await user.click(screen.getByRole('textbox'));
-    await user.keyboard('{Escape}');
+    await user.keyboard('{Escape}{Escape}'); // o primeiro só sai do campo
     expect(close).toHaveBeenCalledTimes(2);
   });
 
