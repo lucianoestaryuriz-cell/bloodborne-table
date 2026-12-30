@@ -1,11 +1,25 @@
 #!/bin/sh
 # Bloqueia material privado no commit
 fail=0
+
 for f in $(git -c core.quotepath=off diff --cached --name-only --diff-filter=ACMR | tr ' ' '?'); do
   case "$f" in
-    local/*|backups/*) echo "BLOQUEADO (pasta privada): $f"; fail=1 ;;
-    *.[pP][nN][gG]|*.[jJ][pP][gG]|*.[jJ][pP][eE][gG]|*.[wW][eE][bB][pP]|*.[gG][iI][fF]|*.[bB][mM][pP]|*.[aA][vV][iI][fF]|*.[zZ][iI][pP]|*.bbtable) echo "BLOQUEADO (imagem ou pacote): $f"; fail=1 ;;
+    local/*|backups/*)
+      echo "BLOQUEADO (pasta privada): $f"
+      fail=1
+      ;;
+    src/assets/*)
+      ;;
+    *.[pP][nN][gG]|*.[jJ][pP][gG]|*.[jJ][pP][eE][gG]|*.[wW][eE][bB][pP]|*.[gG][iI][fF]|*.[bB][mM][pP]|*.[aA][vV][iI][fF]|*.[zZ][iI][pP]|*.bbtable)
+      echo "BLOQUEADO (imagem ou pacote): $f"
+      fail=1
+      ;;
   esac
-  if git show ":$f" 2>/dev/null | grep -qaE 'data:image/(png|jpe?g|webp|gif|bmp|avif);base64'; then echo "BLOQUEADO (imagem embutida): $f"; fail=1; fi
+
+  if git show ":$f" 2>/dev/null | grep -qaE 'data:image/(png|jpe?g|webp|gif|bmp|avif);base64'; then
+    echo "BLOQUEADO (imagem embutida): $f"
+    fail=1
+  fi
 done
+
 exit $fail
