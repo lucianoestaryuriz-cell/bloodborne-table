@@ -17,6 +17,7 @@ import { CampaignProvider } from './CampaignContext';
 
 import { supabase } from '../infrastructure/supabase/client';
 import { CampaignPage } from '../features/campaigns/CampaignPage';
+import { JoinCampaignPage } from '../features/campaigns/JoinCampaignPage';
 import { Maps } from '../features/maps/Maps';
 
 export function App() {
@@ -70,12 +71,18 @@ export function App() {
     ? current.slice('campanha:'.length)
     : null;
 
+  const inviteToken = current.startsWith('entrar:')
+    ? current.slice('entrar:'.length)
+    : null;
+
   return (
     <CampaignProvider campaignId={campaignId}>
       <AppShell current={current}>
         <ErrorBoundary key={current}>
           {import.meta.env.DEV && current === 'demo' ? (
             <Demo />
+          ) : inviteToken ? (
+            <JoinCampaignPage token={inviteToken} />
           ) : campaignId ? (
             <CampaignPage campaignId={campaignId} />
           ) : current.startsWith('catalogo-item:') ? (

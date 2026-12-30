@@ -1,7 +1,6 @@
 
 import { useEffect, useState } from 'react';
 
-
 import { supabase } from '../../infrastructure/supabase/client';
 import { Panel } from '../../ui/Panel';
 import type { HunterRecord } from '../../domain/hunter/hunter';
@@ -9,6 +8,12 @@ import { listCampaignHunters } from '../../infrastructure/supabase/hunters';
 import { HunterSheet } from '../hunters/HunterSheet';
 import { getHunter } from '../../infrastructure/database/hunters';
 import { CampaignMaps } from './CampaignMaps';
+import {
+  createCampaignInvite,
+  listCampaignInvites,
+  revokeCampaignInvite,
+  type CampaignInvite,
+} from '../../infrastructure/supabase/invites';
 
 interface Campaign {
   id: string;
@@ -43,32 +48,119 @@ export function CampaignPage({
   const [myUserId, setMyUserId] = useState('');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+
+  const [invites, setInvites] = useState<CampaignInvite[]>([]);
+  const [inviteLoading, setInviteLoading] = useState(false);
+  const [inviteError, setInviteError] = useState('');
+  const [newInviteLink, setNewInviteLink] = useState('');
+  const [copyMessage, setCopyMessage] = useState('');
+
   const [hunters, setHunters] = useState<{
-  id: string;
-  name: string;
-  owner_id: string;
-  system: HunterRecord['system'];
-}[]>([]);
-const [selectedHunter, setSelectedHunter] = useState<HunterRecord | null>(null);
-const [selectedHunterOwnerId, setSelectedHunterOwnerId] = useState('');
-async function openHunter(hunter: {
-  id: string;
-  name: string;
-  owner_id: string;
-  system: HunterRecord['system'];
-}) {
-  const localHunter = await getHunter(hunter.id);
+    id: string;
+    name: string;
+    owner_id: string;
+    system: HunterRecord['system'];
+  }[]>([]);
 
-  const record: HunterRecord = {
-    id: hunter.id,
-    name: hunter.name,
-    portrait: localHunter?.portrait ?? null,
-    system: hunter.system,
-  };
+  const [selectedHunter, setSelectedHunter] =
+    useState<HunterRecord | null>(null);
 
-  setSelectedHunter(record);
-  setSelectedHunterOwnerId(hunter.owner_id);
-}
+  const [selectedHunterOwnerId, setSelectedHunterOwnerId] =
+    useState('');
+
+  async function openHunter(hunter: {
+    id: string;
+    name: string;
+    owner_id: string;
+    system: HunterRecord['system'];
+  }) {
+    const localHunter = await getHunter(hunter.id);
+
+    const record: HunterRecord = {
+      id: hunter.id,
+      name: hunter.name,
+      portrait: localHunter?.portrait ?? null,
+      system: hunter.system,
+    };
+
+    setSelectedHunter(record);
+    setSelectedHunterOwnerId(hunter.owner_id);
+  }
+
+  async function loadInvites() {
+    setInviteLoading(true);
+    setInviteError('');
+
+    try {
+      const inviteList = await listCampaignInvites(campaignId);
+      setInvites(inviteList);
+    } catch (err) {
+      setInviteError(
+        err instanceof Error
+          ? err.message
+          : 'Não foi possível carregar os convites.',
+      );
+    } finally {
+      setInviteLoading(false);
+    }
+  }
+
+  async function handleCreateInvite() {
+    setInviteLoading(true);
+    setInviteError('');
+    setCopyMessage('');
+
+    try {
+      const invite = await createCampaignInvite(campaignId);
+
+      const link =
+        `${window.location.origin}/#/entrar?token=${encodeURIComponent(invite.token)}`;
+
+      setNewInviteLink(link);
+
+      await loadInvites();
+    } catch (err) {
+      setInviteError(
+        err instanceof Error
+          ? err.message
+          : 'Não foi possível criar o convite.',
+      );
+    } finally {
+      setInviteLoading(false);
+    }
+  }
+
+  async function handleCopyInvite() {
+    try {
+      await navigator.clipboard.writeText(newInviteLink);
+      setCopyMessage('Link copiado com sucesso!');
+    } catch {
+      setCopyMessage(
+        'Não foi possível copiar automaticamente. Selecione e copie o link.',
+      );
+    }
+  }
+
+  async function handleRevokeInvite(inviteId: string) {
+    setInviteLoading(true);
+    setInviteError('');
+
+    try {
+      await revokeCampaignInvite(inviteId);
+      setNewInviteLink('');
+      setCopyMessage('');
+      await loadInvites();
+    } catch (err) {
+      setInviteError(
+        err instanceof Error
+          ? err.message
+          : 'Não foi possível revogar o convite.',
+      );
+    } finally {
+      setInviteLoading(false);
+    }
+  }
+
   useEffect(() => {
     let active = true;
 
@@ -83,6 +175,7 @@ async function openHunter(hunter: {
         } = await supabase.auth.getUser();
 
         if (userError) throw userError;
+
         if (!user) {
           throw new Error('Você precisa estar conectado.');
         }
@@ -117,7 +210,9 @@ async function openHunter(hunter: {
         if (!myMembership) {
           throw new Error('Você não participa desta campanha.');
         }
+
         const hunterList = await listCampaignHunters(campaignId);
+
         const userIds = memberList.map(
           (member) => member.user_id,
         );
@@ -155,6 +250,24 @@ async function openHunter(hunter: {
               'Caçador sem identificação',
           })),
         );
+
+        if (myMembership.role === 'master') {
+          try {
+            const inviteList = await listCampaignInvites(campaignId);
+
+            if (!active) return;
+
+            setInvites(inviteList);
+          } catch (err) {
+            if (!active) return;
+
+            setInviteError(
+              err instanceof Error
+                ? err.message
+                : 'Não foi possível carregar os convites.',
+            );
+          }
+        }
       } catch (err) {
         if (!active) return;
 
@@ -207,7 +320,8 @@ async function openHunter(hunter: {
 
   return (
     <div className="campanhas">
-     <CampaignMaps />
+      <CampaignMaps />
+
       <Panel title={campaign.name}>
         <p>
           Sua função:{' '}
@@ -224,6 +338,86 @@ async function openHunter(hunter: {
         <a href="#/painel">Voltar ao painel</a>
       </Panel>
 
+      {myRole === 'master' && (
+        <Panel title="Convites para jogadores">
+          <p>
+            Gere um link para permitir que jogadores entrem nesta
+            campanha. Cada convite é válido por 7 dias.
+          </p>
+
+          <button
+            type="button"
+            onClick={() => void handleCreateInvite()}
+            disabled={inviteLoading}
+          >
+            {inviteLoading ? 'Aguarde...' : '＋ Criar convite'}
+          </button>
+
+          {inviteError && (
+            <p className="erro" role="alert">
+              {inviteError}
+            </p>
+          )}
+
+          {newInviteLink && (
+            <div>
+              <p>Novo link de convite:</p>
+
+              <input
+                type="text"
+                readOnly
+                value={newInviteLink}
+              />
+
+              <button
+                type="button"
+                onClick={() => void handleCopyInvite()}
+              >
+                Copiar link
+              </button>
+
+              {copyMessage && <p>{copyMessage}</p>}
+            </div>
+          )}
+
+          <h3>Convites existentes</h3>
+
+          {invites.map((invite) => (
+            <div key={invite.id}>
+              <p>
+                Criado em:{' '}
+                {new Date(invite.createdAt).toLocaleDateString('pt-BR')}
+              </p>
+
+              <p>
+                Expira em:{' '}
+                {new Date(invite.expiresAt).toLocaleDateString('pt-BR')}
+              </p>
+
+              {invite.revokedAt ? (
+                <p>Convite revogado</p>
+              ) : new Date(invite.expiresAt) <= new Date() ? (
+                <p>Convite expirado</p>
+              ) : (
+                <button
+                  type="button"
+                  disabled={inviteLoading}
+                  onClick={() => void handleRevokeInvite(invite.id)}
+                >
+                  Revogar convite
+                </button>
+              )}
+            </div>
+          ))}
+
+          {!inviteLoading && invites.length === 0 && (
+            <p>Nenhum convite criado ainda.</p>
+          )}
+
+          {inviteLoading && <p>Carregando convites...</p>}
+        </Panel>
+      )}
+
       <Panel title="Participantes da campanha">
         <p>
           {participants.length}{' '}
@@ -239,9 +433,7 @@ async function openHunter(hunter: {
               key={participant.user_id}
               className="participante participante-mestre"
             >
-              <div className="participante-avatar">
-                ♛
-              </div>
+              <div className="participante-avatar">♛</div>
 
               <div className="participante-info">
                 <h3>{participant.display_name}</h3>
@@ -313,27 +505,30 @@ async function openHunter(hunter: {
           </div>
         )}
       </Panel>
-      {selectedHunter && (
-  <div className="ficha-campanha">
-    <p>
-      {selectedHunterOwnerId === myUserId
-        ? 'Sua ficha'
-        : 'Ficha de outro participante'}
-    </p>
 
-    <HunterSheet
-      hunter={selectedHunter}
-      onSave={async () => {
-        throw new Error('O salvamento pela campanha ainda está sendo integrado.');
-      }}
-      onClose={() => {
-        setSelectedHunter(null);
-        setSelectedHunterOwnerId('');
-      }}
-      readOnly
-    />
-  </div>
-)}
+      {selectedHunter && (
+        <div className="ficha-campanha">
+          <p>
+            {selectedHunterOwnerId === myUserId
+              ? 'Sua ficha'
+              : 'Ficha de outro participante'}
+          </p>
+
+          <HunterSheet
+            hunter={selectedHunter}
+            onSave={async () => {
+              throw new Error(
+                'O salvamento pela campanha ainda está sendo integrado.',
+              );
+            }}
+            onClose={() => {
+              setSelectedHunter(null);
+              setSelectedHunterOwnerId('');
+            }}
+            readOnly
+          />
+        </div>
+      )}
     </div>
   );
 }

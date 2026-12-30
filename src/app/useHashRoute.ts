@@ -14,7 +14,8 @@ export type AppRoute =
   | SectionId
   | 'demo'
   | `campanha:${string}`
-  | `catalogo-item:${string}`;
+  | `catalogo-item:${string}`
+  | `entrar:${string}`;
 
 export function useHashRoute(): AppRoute {
   const hash = useSyncExternalStore(
@@ -24,6 +25,12 @@ export function useHashRoute(): AppRoute {
 
   if (import.meta.env.DEV && hash === DEMO_HASH) {
     return 'demo';
+  }
+
+  const convite = hash.match(/^#\/entrar\?token=([^&]+)$/);
+
+  if (convite) {
+    return `entrar:${decodeURIComponent(convite[1])}`;
   }
 
   const campanha = hash.match(/^#\/campanha\/([a-f0-9-]+)$/i);
