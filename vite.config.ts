@@ -1,9 +1,14 @@
+
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
   plugins: [react()],
   base: './',
-  publicDir: false,
-  test: { environment: 'jsdom', css: { include: /fonts\.css/ }, include: ['tests/**/*.test.{ts,tsx}'], setupFiles: 'tests/setup.ts' },
+  test: {
+    environment: 'jsdom',
+    css: { include: /fonts\.css/ },
+    include: ['tests/**/*.test.{ts,tsx}'],
+    setupFiles: 'tests/setup.ts',
+  },
 });

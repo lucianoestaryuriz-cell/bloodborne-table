@@ -21,3 +21,10 @@ coverage/
 .env*
 Thumbs.db
 desktop.ini
+/bloodborne-table-bloco-2/
+/bloodborne-table-bloco-3/
+# Arquivos locais do Supabase
+/supabase/.temp/
+
+# Backups de código
+*.bak

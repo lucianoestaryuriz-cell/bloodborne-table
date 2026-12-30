@@ -1,3 +1,4 @@
+
 import { useSyncExternalStore } from 'react';
 import { sections, type SectionId } from './sections';
 
@@ -6,12 +7,36 @@ function subscribe(onChange: () => void) {
   return () => window.removeEventListener('hashchange', onChange);
 }
 
-/** Rota de desenvolvimento: existe no `npm run dev` e nos testes, fora do build final. */
+/** Rota de desenvolvimento. */
 export const DEMO_HASH = '#/dev/componentes';
 
-/** Seção atual, lida do endereço (#/mapas). Endereço desconhecido cai no Painel. */
-export function useHashRoute(): SectionId | 'demo' {
-  const hash = useSyncExternalStore(subscribe, () => window.location.hash);
-  if (import.meta.env.DEV && hash === DEMO_HASH) return 'demo';
+export type AppRoute =
+  | SectionId
+  | 'demo'
+  | `campanha:${string}`
+  | `catalogo-item:${string}`;
+
+export function useHashRoute(): AppRoute {
+  const hash = useSyncExternalStore(
+    subscribe,
+    () => window.location.hash,
+  );
+
+  if (import.meta.env.DEV && hash === DEMO_HASH) {
+    return 'demo';
+  }
+
+  const campanha = hash.match(/^#\/campanha\/([a-f0-9-]+)$/i);
+
+  if (campanha) {
+    return `campanha:${campanha[1]}`;
+  }
+
+  const itemCatalogo = hash.match(/^#\/catalogo\/item\/([^/]+)$/);
+
+  if (itemCatalogo) {
+    return `catalogo-item:${decodeURIComponent(itemCatalogo[1])}`;
+  }
+
   return sections.find((s) => hash === `#/${s.id}`)?.id ?? 'painel';
 }

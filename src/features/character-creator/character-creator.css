@@ -1,0 +1,347 @@
+
+/* ========================================
+   ATELIÊ DO CAÇADOR — BLOODBORNE
+======================================== */
+
+.criador-personagem {
+  --criador-ouro: #b99a65;
+  --criador-vinho: #54252b;
+  --criador-fundo: #0b0d11;
+  --criador-painel: #151519;
+  --criador-texto: #e8dfcf;
+  --criador-suave: #aaa39a;
+
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  min-height: 100%;
+  padding: 1.25rem;
+  color: var(--criador-texto);
+  background:
+    radial-gradient(ellipse at 50% 0%, #352126 0%, transparent 55%),
+    linear-gradient(145deg, #171519, var(--criador-fundo) 75%);
+  border: 2px solid rgb(185 154 101 / 45%);
+  box-shadow: inset 0 0 50px rgb(0 0 0 / 65%);
+  font-family: Georgia, serif;
+}
+
+/* Cabeçalho */
+
+.criador-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid rgb(185 154 101 / 50%);
+}
+
+.criador-topo h1 {
+  margin: .35rem 0;
+  color: #e5d6b9;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 400;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  text-shadow: 0 3px 12px #000;
+}
+
+.criador-topo p {
+  margin: .4rem 0 0;
+  color: var(--criador-suave);
+}
+
+.criador-subtitulo {
+  color: var(--criador-ouro);
+  font-size: .7rem;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+}
+
+/* Etapas */
+
+.criador-etapas {
+  display: flex;
+  justify-content: space-between;
+  gap: .5rem;
+  padding: .75rem 0;
+  border-bottom: 1px solid rgb(185 154 101 / 30%);
+}
+
+.criador-etapa {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  padding: .65rem .8rem;
+  color: #77716b;
+  border: 1px solid transparent;
+  transition: .2s ease;
+}
+
+.criador-etapa span {
+  color: #8c7856;
+  font-size: .8rem;
+}
+
+.criador-etapa strong {
+  font-size: .82rem;
+  font-weight: 400;
+}
+
+.criador-etapa.ativa {
+  color: var(--criador-ouro);
+  background: linear-gradient(180deg, #482329, #21171b);
+  border-color: var(--criador-ouro);
+  box-shadow: inset 0 -2px 0 var(--criador-ouro);
+}
+
+.criador-etapa.concluida {
+  color: #c7b38b;
+}
+
+.criador-etapa.concluida span {
+  color: #b99a65;
+}
+
+/* Conteúdo principal */
+
+.criador-conteudo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 1.5rem;
+  flex: 1;
+  min-height: 0;
+}
+
+.criador-painel,
+.criador-opcoes {
+  padding: 1.5rem;
+  background:
+    linear-gradient(145deg, rgb(29 27 29 / 96%), rgb(10 12 16 / 98%));
+  border: 1px solid rgb(185 154 101 / 45%);
+  box-shadow:
+    inset 0 0 30px rgb(0 0 0 / 55%),
+    0 8px 24px rgb(0 0 0 / 30%);
+}
+
+.criador-painel {
+  display: flex;
+  flex-direction: column;
+  min-height: 380px;
+}
+
+.criador-painel h2,
+.criador-opcoes h2 {
+  margin: 0 0 .5rem;
+  color: #e5d6b9;
+  font-size: 1.5rem;
+  font-weight: 400;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.criador-painel p,
+.criador-opcoes p {
+  color: var(--criador-suave);
+  line-height: 1.7;
+}
+
+/* Retrato */
+
+.criador-retrato {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  min-height: 240px;
+  margin: 1.5rem 0;
+  padding: 1.5rem;
+  background:
+    radial-gradient(ellipse, #38242a 0%, #171419 48%, #090b0e 100%);
+  border: 1px solid rgb(185 154 101 / 50%);
+  outline: 1px solid rgb(185 154 101 / 15%);
+  outline-offset: 5px;
+  text-align: center;
+}
+
+.criador-retrato span {
+  margin-bottom: 1rem;
+  color: var(--criador-ouro);
+  font-size: 2.5rem;
+  text-shadow: 0 0 18px rgb(185 154 101 / 35%);
+}
+
+.criador-retrato strong {
+  color: #e8dfcf;
+  font-size: 1.5rem;
+  font-weight: 400;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.criador-retrato small {
+  margin-top: .6rem;
+  color: var(--criador-ouro);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.criador-legenda {
+  text-align: center;
+  font-style: italic;
+}
+
+/* Opções */
+
+.criador-opcoes {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.criador-opcoes label {
+  margin-bottom: -.6rem;
+  color: var(--criador-ouro);
+  font-size: .85rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.criador-opcoes input,
+.criador-opcoes select {
+  width: 100%;
+  padding: .85rem 1rem;
+  color: var(--criador-texto);
+  background: #090b0f;
+  border: 1px solid rgb(185 154 101 / 45%);
+  border-radius: 0;
+  font: inherit;
+}
+
+.criador-opcoes input:focus,
+.criador-opcoes select:focus {
+  outline: 1px solid var(--criador-ouro);
+  border-color: var(--criador-ouro);
+}
+
+.criador-opcoes input::placeholder {
+  color: #77716b;
+}
+
+.criador-opcoes select option {
+  color: var(--criador-texto);
+  background: #111217;
+}
+
+/* Status */
+
+.criador-status {
+  display: flex;
+  flex-direction: column;
+  gap: .4rem;
+  margin-top: auto;
+  padding: 1rem;
+  background: rgb(0 0 0 / 30%);
+  border-left: 2px solid var(--criador-ouro);
+}
+
+.criador-status span {
+  color: var(--criador-suave);
+  font-size: .8rem;
+}
+
+.criador-status strong {
+  color: var(--criador-ouro);
+  font-weight: 400;
+}
+
+/* Navegação */
+
+.criador-navegacao {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .75rem;
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid rgb(185 154 101 / 25%);
+}
+
+.criador-navegacao .botao,
+.criador-topo .botao {
+  min-width: 110px;
+  padding: .75rem 1.1rem;
+  color: #e8dfcf;
+  background: linear-gradient(180deg, #432329, #1c1519);
+  border: 1px solid var(--criador-ouro);
+  border-radius: 0;
+  letter-spacing: .06em;
+  transition: .2s ease;
+}
+
+.criador-navegacao .botao:hover:not(:disabled),
+.criador-topo .botao:hover:not(:disabled) {
+  background: linear-gradient(180deg, #613039, #302027);
+  box-shadow: 0 0 14px rgb(185 154 101 / 15%);
+}
+
+.criador-navegacao .botao:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+/* Cena 3D, caso utilizada */
+
+.criador-cena {
+  position: relative;
+  width: 100%;
+  min-height: 520px;
+  height: 100%;
+  overflow: hidden;
+  background: #101116;
+  border: 1px solid rgb(185 154 101 / 45%);
+  border-radius: 0;
+}
+
+.criador-cena canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Responsividade */
+
+@media (max-width: 850px) {
+  .criador-conteudo {
+    grid-template-columns: 1fr;
+  }
+
+  .criador-opcoes {
+    min-height: 220px;
+  }
+
+  .criador-etapas {
+    justify-content: flex-start;
+    overflow-x: auto;
+  }
+
+  .criador-etapa {
+    flex-shrink: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .criador-personagem {
+    padding: .75rem;
+  }
+
+  .criador-topo {
+    align-items: flex-start;
+  }
+
+  .criador-painel,
+  .criador-opcoes {
+    padding: 1rem;
+  }
+}

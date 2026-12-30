@@ -43,3 +43,945 @@ main { padding: 2rem clamp(1rem, 4vw, 3rem); min-width: 0; }
 .imagem > div { height: 100%; display: grid; place-content: center; justify-items: center; color: var(--bruma); }
 .imagem span { font-size: 2.5rem; color: var(--ouro); }
 @media (max-width: 40rem) { .grade { grid-template-columns: 1fr; } }
+.cacadores {
+  display: grid;
+  gap: 2rem;
+}
+
+.cacadores .painel {
+  max-width: 56rem;
+}
+
+.cacadores-formulario {
+  margin-top: 1.5rem;
+  max-width: 32rem;
+}
+
+.cacadores-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+.lista-cacadores {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+}
+
+.lista-cacadores li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: .85rem 0;
+  border-bottom: 1px solid rgb(184 154 90 / 35%);
+}
+
+.cacadores .erro {
+  color: #f0a4a4;
+}
+.grade-atributos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1.5rem;
+  align-items: stretch;
+  width: 100%;
+}
+
+.ficha-bloodborne .atributo {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 1rem;
+  margin: 0;
+  gap: .75rem;
+  text-align: center;
+}
+
+.ficha-bloodborne .atributo strong {
+  font-size: 2.25rem;
+  line-height: 1.3;
+}
+
+.ficha-acoes {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--ouro);
+}
+
+@media (max-width: 48rem) {
+  .pericia-linha {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .pericia-linha > strong {
+    grid-column: 1 / -1;
+  }
+}
+
+
+/* Estado crítico dos recursos */
+.recurso-cacador-progresso.recurso-baixo {
+  animation: recurso-pulsar 1.4s ease-in-out infinite alternate;
+}
+
+.recurso-cacador-progresso.vida.recurso-baixo {
+  background: linear-gradient(90deg, #791313, #ed3434);
+  box-shadow: 0 0 12px rgba(230, 35, 35, .65);
+}
+
+.recurso-cacador-progresso.energia.recurso-baixo {
+  background: linear-gradient(90deg, #174c69, #58b9e5);
+  box-shadow: 0 0 12px rgba(65, 170, 220, .6);
+}
+
+@keyframes recurso-pulsar {
+  from {
+    opacity: .7;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+
+/* ========================================
+   PARTICIPANTES DA CAMPANHA
+======================================== */
+
+.campanhas {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.campanhas .painel {
+  max-width: 56rem;
+}
+
+.lista-participantes {
+  display: grid;
+  gap: .85rem;
+  margin-top: 1.25rem;
+}
+
+.participante {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background:
+    linear-gradient(
+      110deg,
+      rgb(36 43 55 / 85%),
+      rgb(18 23 32 / 95%)
+    );
+  border: 1px solid rgb(184 154 90 / 40%);
+  transition: border-color .2s ease, background .2s ease;
+}
+
+.participante:hover {
+  border-color: var(--ouro);
+  background:
+    linear-gradient(
+      110deg,
+      rgb(53 43 43 / 90%),
+      rgb(18 23 32 / 98%)
+    );
+}
+
+.participante-mestre {
+  border: 1px solid var(--ouro);
+  box-shadow: inset 3px 0 0 var(--ouro);
+  background:
+    linear-gradient(
+      110deg,
+      rgb(91 48 48 / 35%),
+      rgb(18 23 32 / 95%)
+    );
+}
+
+.participante-avatar {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 3rem;
+  height: 3rem;
+  color: var(--ouro);
+  font-size: 1.5rem;
+  background: var(--noite);
+  border: 1px solid var(--ouro);
+}
+
+.participante-info {
+  display: grid;
+  gap: .2rem;
+  min-width: 0;
+}
+
+.participante-info h3 {
+  margin: 0;
+  color: var(--pergaminho);
+  font-size: 1.15rem;
+  overflow-wrap: anywhere;
+}
+
+.participante-info p {
+  color: var(--bruma);
+  font-size: .9rem;
+}
+
+.participante-funcao {
+  color: var(--ouro);
+  font-size: .7rem;
+  letter-spacing: .12em;
+  font-weight: 700;
+}
+
+.participante-info small {
+  color: var(--bruma);
+  font-size: .75rem;
+  font-style: italic;
+}
+
+@media (max-width: 40rem) {
+  .participante {
+    padding: .75rem;
+  }
+
+  .participante-avatar {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+}
+
+/* ========================================
+   PAINEIS GÓTICOS — CAMPANHAS
+======================================== */
+
+.campanhas .painel {
+  position: relative;
+  max-width: 56rem;
+  padding: 1.5rem;
+  overflow: hidden;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgb(27 27 33 / 97%),
+      rgb(10 13 19 / 98%)
+    );
+
+  border: 3px double var(--ouro);
+  outline: 1px solid rgb(184 154 90 / 25%);
+  outline-offset: 3px;
+
+  box-shadow:
+    inset 0 0 30px rgb(0 0 0 / 65%),
+    0 8px 25px rgb(0 0 0 / 35%);
+}
+
+.campanhas .painel > h2 {
+  margin: -1.5rem -1.5rem 1.25rem;
+  padding: 1rem 1.5rem;
+
+  color: var(--pergaminho);
+  font-size: 1.5rem;
+  font-weight: 600;
+
+  background:
+    linear-gradient(
+      90deg,
+      #481b20,
+      #281419 70%,
+      #171319
+    );
+
+  border-bottom: 2px solid var(--ouro);
+  text-shadow: 0 2px 5px rgb(0 0 0 / 80%);
+}
+
+.campanhas .painel > h2::before {
+  content: '✥';
+  margin-right: .75rem;
+  color: var(--ouro);
+}
+
+.campanhas .painel a {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: .55rem 1rem;
+
+  color: var(--pergaminho);
+  text-decoration: none;
+
+  background: var(--noite);
+  border: 1px solid var(--ouro);
+
+  transition: background .2s ease;
+}
+
+.campanhas .painel a:hover {
+  background: var(--vinho);
+}
+
+@media (max-width: 40rem) {
+  .campanhas .painel {
+    padding: 1rem;
+  }
+
+  .campanhas .painel > h2 {
+    margin: -1rem -1rem 1rem;
+    padding: .85rem 1rem;
+    font-size: 1.25rem;
+  }
+}
+
+/* ========================================
+   CENÁRIO DE YHARNAM — CAMPANHAS
+======================================== */
+
+.shell:has(.campanhas) main {
+  min-height: 100vh;
+
+  background-image:
+    linear-gradient(
+      90deg,
+      rgb(8 11 17 / 88%),
+      rgb(8 11 17 / 65%)
+    ),
+    linear-gradient(
+      0deg,
+      rgb(8 11 17 / 55%),
+      transparent 65%
+    ),
+    url('/images/yharnam-bg.png.jpg');
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: scroll;
+}
+
+.shell:has(.campanhas) main > h1 {
+  color: var(--ouro);
+  text-shadow: 0 2px 8px #000;
+}
+
+@media (max-width: 48rem) {
+  .shell:has(.campanhas) main {
+    background-position: center;
+  }
+}
+
+/* ========================================
+   ATELIÊ DO CAÇADOR — TELA CHEIA
+======================================== */
+
+.janela-tela-cheia {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  max-width: none;
+  height: 100vh;
+  height: 100dvh;
+  max-height: 100dvh;
+
+  border: 0;
+  background: var(--noite);
+}
+
+.janela-tela-cheia > header {
+  flex-shrink: 0;
+  min-height: 4rem;
+  padding: 1rem 1.5rem;
+
+  border-bottom: 2px solid var(--ouro);
+  box-shadow: 0 4px 15px rgb(0 0 0 / 45%);
+}
+
+.janela-tela-cheia .janela-corpo {
+  flex: 1;
+  min-height: 0;
+  max-height: none;
+  overflow-y: auto;
+  padding: 1.5rem;
+}
+
+@media (max-width: 40rem) {
+  .janela-tela-cheia > header {
+    padding: .75rem 1rem;
+  }
+
+  .janela-tela-cheia .janela-corpo {
+    padding: 1rem;
+  }
+}
+
+/* ========================================
+   FICHA DO CAÇADOR — INTERFACE BLOODBORNE
+======================================== */
+
+.ficha-bloodborne {
+  color: var(--pergaminho);
+}
+
+.ficha-bloodborne .janela {
+  max-width: 76rem;
+  background:
+    linear-gradient(145deg, #1c1a1b, #0b0d12 75%);
+  border: 3px double var(--ouro);
+  box-shadow:
+    inset 0 0 45px rgb(0 0 0 / 75%),
+    0 15px 45px rgb(0 0 0 / 55%);
+}
+
+.ficha-bloodborne .janela > header {
+  background:
+    linear-gradient(90deg, #481b20, #24151a 75%, #121116);
+  border-bottom: 2px solid var(--ouro);
+}
+
+.ficha-bloodborne .janela > header h2 {
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  text-shadow: 0 2px 5px #000;
+}
+
+.ficha-bloodborne .abas {
+  gap: .35rem;
+  padding-bottom: .65rem;
+  border-bottom: 1px solid rgb(184 154 90 / 55%);
+}
+
+.ficha-bloodborne .abas button {
+  padding: .65rem 1rem;
+  background: rgb(20 22 27 / 95%);
+  border: 1px solid rgb(184 154 90 / 35%);
+  letter-spacing: .04em;
+  transition: .2s ease;
+}
+
+.ficha-bloodborne .abas button:hover {
+  background: #382126;
+  border-color: var(--ouro);
+}
+
+.ficha-bloodborne .abas button[aria-selected='true'] {
+  color: var(--ouro);
+  background: linear-gradient(180deg, #492128, #24151a);
+  border-color: var(--ouro);
+  box-shadow: inset 0 -2px 0 var(--ouro);
+}
+
+.ficha-bloodborne .painel {
+  max-width: none;
+  background: rgb(13 16 21 / 88%);
+  border: 1px solid rgb(184 154 90 / 45%);
+  outline: 0;
+  box-shadow: inset 0 0 20px rgb(0 0 0 / 45%);
+}
+
+.ficha-bloodborne .painel > h2 {
+  color: var(--ouro);
+  padding-bottom: .65rem;
+  border-bottom: 1px solid rgb(184 154 90 / 40%);
+  letter-spacing: .06em;
+}
+
+.ficha-bloodborne .campo :is(input, select, textarea) {
+  background: #0b0d12;
+  border-color: rgb(184 154 90 / 40%);
+}
+
+.ficha-bloodborne .campo :is(input, select, textarea):focus {
+  outline: 1px solid var(--ouro);
+  border-color: var(--ouro);
+}
+
+.ficha-bloodborne .botao {
+  background: linear-gradient(180deg, #38252a, #17151a);
+  border-color: var(--ouro);
+  transition: .2s ease;
+}
+
+.ficha-bloodborne .botao:hover:not(:disabled) {
+  background: linear-gradient(180deg, #5a292d, #28171d);
+}
+
+.ficha-bloodborne .grade-atributos > .painel {
+  border: 1px solid rgb(184 154 90 / 55%);
+}
+
+.ficha-bloodborne .atributo-calculo {
+  padding: .65rem;
+  background: rgb(0 0 0 / 25%);
+  border-left: 2px solid var(--ouro);
+}
+
+.ficha-bloodborne .atributo-calculo p {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: .35rem 0;
+}
+
+.ficha-bloodborne .atributo-calculo strong {
+  color: var(--ouro);
+}
+
+.ficha-bloodborne .ficha-acoes {
+  border-color: rgb(184 154 90 / 50%);
+}
+
+.ficha-bloodborne fieldset {
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+@media (max-width: 48rem) {
+  .ficha-bloodborne .abas {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+  }
+
+  .ficha-bloodborne .abas button {
+    flex-shrink: 0;
+  }
+}
+
+/* ========================================
+   REGISTRO DE CAÇADORES — BLOODBORNE
+======================================== */
+
+.cacadores {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  width: 100%;
+  max-width: 76rem;
+  margin: 0 auto;
+  color: var(--pergaminho);
+}
+
+.shell:has(.cacadores) main {
+  min-height: 100vh;
+  background:
+    linear-gradient(90deg, rgb(7 9 14 / 88%), rgb(7 9 14 / 62%)),
+    linear-gradient(0deg, rgb(8 9 13 / 55%), transparent),
+    url('/images/yharnam-bg.png') center / cover;
+}
+
+/* Título dos painéis */
+.cacadores .painel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  max-width: none;
+  padding: 1.75rem 2rem;
+  background:
+    linear-gradient(135deg,
+      rgb(35 29 31 / 96%),
+      rgb(12 14 18 / 97%) 60%,
+      rgb(24 19 22 / 96%));
+  border: 1px solid rgb(168 139 82 / 55%);
+  box-shadow:
+    inset 0 0 35px rgb(0 0 0 / 65%),
+    0 12px 35px rgb(0 0 0 / 50%);
+}
+
+.cacadores .painel > h2 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin: -1.75rem -2rem 1.75rem;
+  padding: 1.25rem;
+  color: #e0d0aa;
+  font-family: Georgia, serif;
+  font-size: 1.3rem;
+  font-weight: normal;
+  letter-spacing: .18em;
+  text-align: center;
+  text-transform: uppercase;
+  background: linear-gradient(90deg, #211519, #54272b 50%, #211519);
+  border-bottom: 1px solid #a88b52;
+  text-shadow: 0 2px 5px #000;
+}
+
+.cacadores .painel > h2::before,
+.cacadores .painel > h2::after {
+  content: "✥";
+  color: #c3a46a;
+  font-size: .85rem;
+}
+
+.cacadores .painel > p {
+  color: #c5bdad;
+  line-height: 1.8;
+  text-align: center;
+}
+
+/* Criação de caçador */
+.cacadores-formulario {
+  display: flex;
+  align-items: end;
+  gap: 1.25rem;
+  max-width: 55rem;
+  margin: 2rem auto 0;
+  padding: 1.5rem;
+  background: rgb(0 0 0 / 25%);
+  border: 1px solid rgb(168 139 82 / 35%);
+}
+
+.cacadores-formulario .campo {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+
+.cacadores .campo label {
+  color: #c3a46a;
+  letter-spacing: .08em;
+}
+
+.cacadores .campo :is(input, select, textarea) {
+  min-height: 2.9rem;
+  color: var(--pergaminho);
+  background: #0b0d12;
+  border: 1px solid rgb(184 154 90 / 45%);
+}
+
+.cacadores .campo :is(input, select, textarea):focus {
+  outline: 1px solid var(--ouro);
+  border-color: var(--ouro);
+}
+
+.cacadores-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .65rem;
+}
+
+.cacadores .botao {
+  min-height: 2.6rem;
+  padding: .65rem 1.2rem;
+  color: #e0d0aa;
+  background: linear-gradient(180deg, #38252a, #17151a);
+  border: 1px solid #a88b52;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  transition: .2s ease;
+}
+
+.cacadores .botao:hover:not(:disabled) {
+  color: #fff0ca;
+  background: linear-gradient(180deg, #633036, #28171d);
+  border-color: #e0c17d;
+  box-shadow: 0 0 12px rgb(184 154 90 / 20%);
+}
+
+.cacadores .botao:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+/* Lista de caçadores — linhas de menu */
+.lista-cacadores {
+  display: grid;
+  gap: 0;
+  margin-top: 1.5rem;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid rgb(168 139 82 / 30%);
+}
+
+.lista-cacadores li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  min-height: 5rem;
+  padding: 1rem 1.25rem;
+  background: linear-gradient(90deg,
+    rgb(24 22 24 / 90%),
+    rgb(12 14 18 / 90%));
+  border-bottom: 1px solid rgb(168 139 82 / 30%);
+  border-left: 2px solid transparent;
+  transition: .2s ease;
+}
+
+.lista-cacadores li:hover {
+  padding-left: 1.65rem;
+  background: linear-gradient(90deg,
+    rgb(75 38 43 / 65%),
+    rgb(20 17 21 / 96%));
+  border-left-color: #c3a46a;
+}
+
+.lista-cacadores li > strong {
+  color: #e0d0aa;
+  font-family: Georgia, serif;
+  font-size: 1.15rem;
+  font-weight: normal;
+  letter-spacing: .08em;
+  overflow-wrap: anywhere;
+}
+
+.lista-cacadores .cacadores-acoes {
+  margin-left: auto;
+}
+
+.cacadores .erro {
+  padding: .75rem;
+  color: #e5aaaa;
+  background: rgb(100 25 30 / 20%);
+  border-left: 2px solid #b85c5c;
+}
+
+@media (max-width: 40rem) {
+  .cacadores {
+    gap: 1.5rem;
+  }
+
+  .cacadores .painel {
+    padding: 1.1rem;
+  }
+
+  .cacadores .painel > h2 {
+    margin: -1.1rem -1.1rem 1.25rem;
+    padding: 1rem .5rem;
+    font-size: 1rem;
+    letter-spacing: .1em;
+  }
+
+  .cacadores-formulario {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 1rem;
+  }
+
+  .lista-cacadores li {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .lista-cacadores .cacadores-acoes {
+    width: 100%;
+    margin-left: 0;
+  }
+}
+/* FICHA DO CAÇADOR — TELA REALMENTE CHEIA */
+
+.ficha-bloodborne .janela-tela-cheia {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+
+  width: 100vw;
+  max-width: none;
+  height: 100vh;
+  height: 100dvh;
+  max-height: 100dvh;
+
+  border: 0;
+  border-radius: 0;
+}
+
+.ficha-bloodborne .janela-tela-cheia .janela-corpo {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+/* ÍCONES DOS ATRIBUTOS — ESTÉTICA BLOODBORNE */
+
+.ficha-bloodborne .atributo-cabecalho {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .65rem;
+  padding: .75rem 0 1rem;
+  color: var(--ouro);
+  text-align: center;
+}
+
+.ficha-bloodborne .atributo-cabecalho svg {
+  color: var(--ouro);
+  filter: drop-shadow(0 0 5px rgb(184 154 90 / 35%));
+}
+
+.ficha-bloodborne .atributo-cabecalho h3 {
+  margin: 0;
+  color: var(--ouro);
+  font-family: Georgia, serif;
+  font-size: 1.15rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.ficha-bloodborne .grade-atributos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+.ficha-bloodborne .grade-atributos > * {
+  min-width: 0;
+}
+/* ========================================
+   IMAGENS DOS EQUIPAMENTOS
+======================================== */
+
+.ficha-bloodborne .equipamento-imagem {
+  display: block;
+  width: 100%;
+  max-width: 180px;
+  height: 160px;
+  margin: 0 auto 1rem;
+  object-fit: contain;
+  object-position: center;
+  border-radius: 4px;
+}
+
+.ficha-bloodborne .equipamento-imagem-vazia {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 180px;
+  height: 160px;
+  margin: 0 auto 1rem;
+  color: var(--bruma);
+  background: rgb(10 13 18 / 65%);
+  border: 1px dashed rgb(184 154 90 / 35%);
+}
+
+
+/* =========================================
+   RECURSOS DO CAÇADOR — BLOODBORNE
+========================================= */
+
+.recursos-cacador {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.2rem;
+  margin: 1.4rem 0;
+}
+
+.recurso-cacador {
+  position: relative;
+  padding: 1.4rem;
+  background:
+    linear-gradient(135deg, rgba(91, 65, 48, .12), transparent 55%),
+    #141211;
+  border: 1px solid #514238;
+  border-radius: 2px;
+  overflow: hidden;
+  box-shadow: inset 0 0 25px rgba(0, 0, 0, .65);
+}
+
+.recurso-cacador::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px solid rgba(160, 126, 91, .16);
+  pointer-events: none;
+}
+
+.recurso-cacador h3 {
+  position: relative;
+  margin: 0 0 1.3rem;
+  color: #c8b18d;
+  font-family: Georgia, serif;
+  font-size: .85rem;
+  text-transform: uppercase;
+  letter-spacing: .16em;
+}
+
+.recurso-cacador-valor {
+  display: flex;
+  align-items: baseline;
+  gap: .5rem;
+  margin-bottom: 1rem;
+}
+
+.recurso-cacador-valor strong {
+  color: #e5d6bd;
+  font-family: Georgia, serif;
+  font-size: 2.5rem;
+  font-weight: 500;
+  text-shadow: 0 0 12px rgba(220, 190, 150, .15);
+}
+
+.recurso-cacador-valor span {
+  color: #938575;
+  font-size: .85rem;
+  letter-spacing: .08em;
+}
+
+.recurso-cacador-barra {
+  height: 11px;
+  padding: 2px;
+  margin-bottom: 1.2rem;
+  background: #080707;
+  border: 1px solid #55463b;
+  box-shadow: inset 0 1px 4px #000;
+}
+
+.recurso-cacador-progresso {
+  height: 100%;
+  transition: width .25s ease;
+}
+
+.recurso-cacador-progresso.vida {
+  background: linear-gradient(90deg, #571414, #a52c2c, #d04b3d);
+  box-shadow: 0 0 9px rgba(170, 35, 35, .35);
+}
+
+.recurso-cacador-progresso.energia {
+  background: linear-gradient(90deg, #142d3c, #315c75, #6394a8);
+  box-shadow: 0 0 9px rgba(55, 115, 150, .35);
+}
+
+.recurso-cacador-acoes {
+  display: flex;
+  gap: .55rem;
+}
+
+.recurso-cacador-acoes button {
+  width: 42px;
+  height: 36px;
+  color: #d9c5a5;
+  background: linear-gradient(#302722, #191513);
+  border: 1px solid #665044;
+  font-size: 1.15rem;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.recurso-cacador-acoes button:hover {
+  color: #fff0d6;
+  background: #493329;
+  border-color: #a17b5b;
+}
+
+@media (max-width: 40rem) {
+  .recursos-cacador {
+    grid-template-columns: 1fr;
+  }
+}
