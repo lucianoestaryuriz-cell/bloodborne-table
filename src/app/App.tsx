@@ -67,9 +67,9 @@ export function App() {
     return <Auth />;
   }
 
-  const campaignId = current.startsWith('campanha:')
-    ? current.slice('campanha:'.length)
-    : null;
+const campaignId = current.startsWith('campanha:')
+  ? current.slice('campanha:'.length)
+  : null;
 
   const inviteToken = current.startsWith('entrar:')
     ? current.slice('entrar:'.length)
@@ -83,9 +83,9 @@ export function App() {
             <Demo />
           ) : inviteToken ? (
             <JoinCampaignPage token={inviteToken} />
-          ) : campaignId ? (
-            <CampaignPage campaignId={campaignId} />
-          ) : current.startsWith('catalogo-item:') ? (
+          ) : current.startsWith('campanha:') ? (
+  <CampaignPage campaignId={campaignId!} />
+) : current.startsWith('catalogo-item:') ? (
             <CatalogItemPage
               itemId={current.slice('catalogo-item:'.length)}
             />

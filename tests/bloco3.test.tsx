@@ -51,6 +51,7 @@ describe('bloco 3', () => {
     const user = userEvent.setup();
     render(<App />);
     expect(focused()).toBe(document.body);
+    await screen.findByRole('link', { name: 'Mapas' });
     await user.click(screen.getByRole('link', { name: 'Mapas' }));
     const heading = await screen.findByRole('heading', { level: 1, name: 'Mapas' });
     expect(focused()).toBe(heading);
@@ -62,6 +63,7 @@ describe('bloco 3', () => {
     broken.on = true;
     render(<App />);
     expect(screen.getByRole('alert')).toBeTruthy();
+    await screen.findByRole('link', { name: 'Mapas' });
     expect(screen.getByRole('navigation').querySelectorAll('a')).toHaveLength(9);
     await user.click(screen.getByRole('link', { name: 'NPCs' }));
     await screen.findByRole('heading', { level: 1, name: 'NPCs' });

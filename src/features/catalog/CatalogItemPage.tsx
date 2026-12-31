@@ -6,15 +6,28 @@ import '../../styles/catalog.css';
 import { CLASSES } from '../../domain/hunter/hunterOptions';
 import type { ClassEquipment } from '../../domain/hunter/hunterOptions';
 
+import type { HunterRecord } from '../../domain/hunter/hunter';
+
 import type {
-  HunterRecord,
-  HunterEquipmentItem,
-} from '../../domain/hunter/hunter';
+  InventoryItem,
+  InventoryItemCategory,
+  InventoryItemSubcategory,
+} from '../../domain/inventory/inventory';
 
 import {
   listHunters,
-  updateHunter,
 } from '../../infrastructure/database/hunters';
+
+import { supabase } from '../../infrastructure/supabase/client';
+
+import {
+  createGlobalCatalogItem,
+  listCatalogItems,
+} from '../inventory/services/catalogService';
+
+import {
+  acquireInventoryItem,
+} from '../inventory/services/inventoryService';
 
 function getCatalogItems(): ClassEquipment[] {
   const items = new Map<string, ClassEquipment>();
@@ -30,6 +43,73 @@ function getCatalogItems(): ClassEquipment[] {
   });
 
   return Array.from(items.values());
+}
+
+function getInventoryCategory(
+  category: ClassEquipment['categoria'],
+): InventoryItemCategory {
+  switch (category) {
+    case 'arma':
+      return 'weapon';
+
+    case 'armadura':
+      return 'attire';
+
+    case 'consumivel':
+    case 'ferramenta':
+      return 'item';
+
+    case 'diversos':
+      return 'key-item';
+  }
+}
+
+function getInventorySubcategory(
+  category: ClassEquipment['categoria'],
+): InventoryItemSubcategory | undefined {
+  switch (category) {
+    case 'consumivel':
+      return 'consumable';
+
+    case 'ferramenta':
+      return 'hunter-tool';
+
+    case 'diversos':
+      return 'other';
+
+    default:
+      return undefined;
+  }
+}
+
+async function getEquipmentImageBlob(
+  imageUrl: string | null | undefined,
+): Promise<Blob | null> {
+  if (!imageUrl) return null;
+
+  try {
+    const response = await fetch(imageUrl);
+
+    if (!response.ok) return null;
+
+    return await response.blob();
+  } catch (error) {
+    console.error('Não foi possível carregar a imagem:', error);
+    return null;
+  }
+}
+
+function getDeviceId(): string {
+  const storageKey = 'bloodborne-table-device-id';
+
+  let deviceId = localStorage.getItem(storageKey);
+
+  if (!deviceId) {
+    deviceId = crypto.randomUUID();
+    localStorage.setItem(storageKey, deviceId);
+  }
+
+  return deviceId;
 }
 
 function Stat({
@@ -51,7 +131,9 @@ function Stat({
 
 export function CatalogItemPage({ itemId }: { itemId: string }) {
   const item = useMemo(
-    () => getCatalogItems().find((equipamento) => equipamento.id === itemId),
+    () => getCatalogItems().find(
+      (equipamento) => equipamento.id === itemId,
+    ),
     [itemId],
   );
 
@@ -70,7 +152,10 @@ export function CatalogItemPage({ itemId }: { itemId: string }) {
       })
       .catch((erro) => {
         console.error('Erro ao carregar caçadores:', erro);
-        if (ativo) setMensagem('Não foi possível carregar os caçadores.');
+
+        if (ativo) {
+          setMensagem('Não foi possível carregar os caçadores.');
+        }
       })
       .finally(() => {
         if (ativo) setCarregando(false);
@@ -95,76 +180,113 @@ export function CatalogItemPage({ itemId }: { itemId: string }) {
     setMensagem('');
 
     try {
-      const equipamentos = {
-        arma: [...hunter.system.equipamentos.arma],
-        armadura: [...hunter.system.equipamentos.armadura],
-        consumivel: [...hunter.system.equipamentos.consumivel],
-        ferramenta: [...hunter.system.equipamentos.ferramenta],
-        diversos: [...hunter.system.equipamentos.diversos],
-      };
+      const { data, error } = await supabase.auth.getUser();
 
-      const categoria = item.categoria;
-console.log('Equipamento enviado ao inventário:', {
-  nome: item.nome,
-  imagem: item.imagem,
-  categoria: item.categoria,
-});
-      const lista = equipamentos[categoria];
+      if (error || !data.user) {
+        throw new Error('Usuário não autenticado.');
+      }
 
-      const existente = lista.find(
-        (entrada) =>
-          typeof entrada !== 'string' &&
-          entrada.nome.toLowerCase() === item.nome.toLowerCase(),
+      const userId = data.user.id;
+      const deviceId = getDeviceId();
+
+      const category = getInventoryCategory(item.categoria);
+      const subcategory = getInventorySubcategory(item.categoria);
+
+      const stackable = item.categoria === 'consumivel';
+
+      const imageBlob = await getEquipmentImageBlob(item.imagem);
+
+      const catalogItems = await listCatalogItems(
+        'global',
+        undefined,
+        'active',
       );
 
-if (existente && typeof existente !== 'string') {
-  existente.quantidade += item.quantidade;
-  existente.id ||= crypto.randomUUID();
-  existente.imagemUrl ||= item.imagem;
-  existente.descricao ||= item.descricao;
-} else {
-  const novoItem: HunterEquipmentItem = {
-    id: crypto.randomUUID(),
-    nome: item.nome,
-    descricao: item.descricao,
-    imagem: null,
-    imagemUrl: item.imagem,
-    quantidade: item.quantidade,
-    automatico: false,
-    origem: 'Catálogo de Eryndor',
-    dadosArma: item.dadosArma,
-    dadosArmadura: item.dadosArmadura,
-    dadosConsumivel: item.dadosConsumivel,
-    dadosFerramenta: item.dadosFerramenta,
-  };
+      let catalogItem = catalogItems.find(
+        (catalogEntry) =>
+          catalogEntry.name.toLowerCase() === item.nome.toLowerCase() &&
+          catalogEntry.category === category,
+      );
 
-  lista.push(novoItem);
-}
+      if (!catalogItem) {
+        catalogItem = await createGlobalCatalogItem(
+          {
+            name: item.nome,
+            description: item.descricao,
+            category,
+            subcategory,
+            image: imageBlob,
+            stackable,
+            defaultCarryLimit: null,
+          },
+          {
+            performedBy: userId,
+            deviceId,
+          },
+        );
+      }
 
-await updateHunter(hunter.id, {
-  system: {
-    ...hunter.system,
-    equipamentos,
-  },
-});
+      const now = new Date().toISOString();
 
-const hunterSalvo = await listHunters();
+      const baseData = {
+        id: crypto.randomUUID(),
+        campaignId: null,
+        hunterId: hunter.id,
+        catalogItemId: catalogItem.id,
+        name: item.nome,
+        description: item.descricao,
+        category,
+        subcategory,
+        availability: 'available' as const,
+        missionIds: [],
+        version: 1,
+        createdAt: now,
+        updatedAt: now,
+        createdBy: userId,
+        updatedBy: userId,
+        deviceId,
+        deleted: false,
+        deletedAt: null,
+        deletedBy: null,
+        deletionReason: null,
+      };
 
-const equipamentoSalvo = hunterSalvo
-  .find((h) => h.id === hunter.id)
-  ?.system.equipamentos.arma;
+      let inventoryItem: InventoryItem;
 
-console.log(
-  'Equipamento depois de salvar:',
-  equipamentoSalvo,
-);
+      if (stackable) {
+        inventoryItem = {
+          ...baseData,
+          kind: 'stackable',
+          quantity: item.quantidade,
+          carriedQuantity: item.quantidade,
+          storedQuantity: 0,
+          carryLimit: catalogItem.defaultCarryLimit,
+        };
+      } else {
+        inventoryItem = {
+          ...baseData,
+          kind: 'individual',
+          location: 'carried',
+        };
+      }
 
-      const atualizados = await listHunters();
-      setHunters(atualizados);
-      setMensagem(`${item.nome} foi adicionado ao inventário.`);
+      await acquireInventoryItem(inventoryItem, {
+        performedBy: userId,
+        deviceId,
+        note: 'Adquirido pelo Arsenal de Eryndor.',
+      });
+
+      setMensagem(
+        `${item.nome} foi adicionado ao inventário de ${hunter.name}.`,
+      );
     } catch (erro) {
       console.error('Erro ao adicionar equipamento:', erro);
-      setMensagem('Não foi possível adicionar o equipamento.');
+
+      setMensagem(
+        erro instanceof Error
+          ? erro.message
+          : 'Não foi possível adicionar o equipamento.',
+      );
     } finally {
       setSalvando(false);
     }
@@ -174,6 +296,7 @@ console.log(
     return (
       <section className="catalog-page">
         <p>Este equipamento não foi encontrado no catálogo.</p>
+
         <button
           type="button"
           onClick={() => {
@@ -258,7 +381,7 @@ console.log(
               <Stat
                 key={label}
                 label={label}
-                value={value as string | number}
+                value={value}
               />
             ))}
           </div>
@@ -279,6 +402,7 @@ console.log(
                   }
                 >
                   <option value="">Selecione um caçador</option>
+
                   {hunters.map((hunter) => (
                     <option key={hunter.id} value={hunter.id}>
                       {hunter.name}
@@ -291,7 +415,9 @@ console.log(
                   onClick={adicionarAoInventario}
                   disabled={!hunterSelecionado || salvando}
                 >
-                  {salvando ? 'Adicionando...' : 'Adicionar equipamento'}
+                  {salvando
+                    ? 'Adicionando...'
+                    : 'Adicionar equipamento'}
                 </button>
               </>
             )}

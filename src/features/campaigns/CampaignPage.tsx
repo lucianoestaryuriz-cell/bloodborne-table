@@ -4,7 +4,12 @@ import { useEffect, useState } from 'react';
 import { supabase } from '../../infrastructure/supabase/client';
 import { Panel } from '../../ui/Panel';
 import type { HunterRecord } from '../../domain/hunter/hunter';
-import { listCampaignHunters } from '../../infrastructure/supabase/hunters';
+import { listHunters as listLocalHunters } from '../../infrastructure/database/hunters';
+
+import {
+  addExistingHunterToCampaign,
+  listCampaignHunters,
+} from '../../infrastructure/supabase/hunters';
 import { HunterSheet } from '../hunters/HunterSheet';
 import { getHunter } from '../../infrastructure/database/hunters';
 import { CampaignMaps } from './CampaignMaps';
@@ -14,6 +19,7 @@ import {
   revokeCampaignInvite,
   type CampaignInvite,
 } from '../../infrastructure/supabase/invites';
+
 
 interface Campaign {
   id: string;
@@ -54,6 +60,10 @@ export function CampaignPage({
   const [inviteError, setInviteError] = useState('');
   const [newInviteLink, setNewInviteLink] = useState('');
   const [copyMessage, setCopyMessage] = useState('');
+  const [availableHunters, setAvailableHunters] = useState<HunterRecord[]>([]);
+  const [addingHunter, setAddingHunter] = useState(false);
+  const [hunterActionError, setHunterActionError] = useState('');
+  const [selectedLocalHunterId, setSelectedLocalHunterId] = useState('');
 
   const [hunters, setHunters] = useState<{
     id: string;
@@ -67,6 +77,67 @@ export function CampaignPage({
 
   const [selectedHunterOwnerId, setSelectedHunterOwnerId] =
     useState('');
+
+async function loadAvailableHunters() {
+  try {
+    setHunterActionError('');
+
+    const localHunters = await listLocalHunters();
+    const existingIds = new Set(hunters.map((item) => item.id));
+
+    const available = localHunters.filter(
+      (item) => !existingIds.has(item.id),
+    );
+
+    setAvailableHunters(available);
+    setSelectedLocalHunterId(available[0]?.id ?? '');
+  } catch (error) {
+    console.error('Erro ao carregar caçadores:', error);
+
+    setHunterActionError(
+      error instanceof Error
+        ? error.message
+        : 'Não foi possível carregar seus caçadores.',
+    );
+  }
+}
+
+async function handleAddExistingHunter() {
+  const hunter = availableHunters.find(
+    (item) => item.id === selectedLocalHunterId,
+  );
+
+  if (!hunter) {
+    setHunterActionError('Selecione um caçador.');
+    return;
+  }
+
+  try {
+    setAddingHunter(true);
+    setHunterActionError('');
+
+    await addExistingHunterToCampaign(campaignId, hunter);
+
+    const updatedHunters = await listCampaignHunters(campaignId);
+    setHunters(updatedHunters);
+
+    setAvailableHunters((current) =>
+      current.filter((item) => item.id !== hunter.id),
+    );
+
+    setSelectedLocalHunterId('');
+  } catch (error) {
+    console.error('Erro ao adicionar caçador:', error);
+
+    setHunterActionError(
+      error instanceof Error
+        ? error.message
+        : 'Não foi possível adicionar o caçador à campanha.',
+    );
+  } finally {
+    setAddingHunter(false);
+  }
+}
 
   async function openHunter(hunter: {
     id: string;
@@ -487,6 +558,46 @@ export function CampaignPage({
       </Panel>
 
       <Panel title="Caçadores da campanha">
+        <div style={{ marginBottom: '16px' }}>
+  <button
+    type="button"
+    disabled={addingHunter}
+    onClick={() => void loadAvailableHunters()}
+  >
+    Adicionar caçador existente
+  </button>
+
+  {availableHunters.length > 0 && (
+    <div style={{ marginTop: '10px' }}>
+      <select
+        value={selectedLocalHunterId}
+        onChange={(event) => setSelectedLocalHunterId(event.target.value)}
+      >
+        {availableHunters.map((hunter) => (
+          <option key={hunter.id} value={hunter.id}>
+            {hunter.name}
+          </option>
+        ))}
+      </select>
+
+      <button
+        type="button"
+        disabled={addingHunter || !selectedLocalHunterId}
+        onClick={() => void handleAddExistingHunter()}
+      >
+        {addingHunter ? 'Adicionando...' : 'Adicionar à campanha'}
+      </button>
+    </div>
+  )}
+
+  {availableHunters.length === 0 && (
+    <p>Nenhum caçador local disponível para adicionar.</p>
+  )}
+
+  {hunterActionError && (
+    <p role="alert">{hunterActionError}</p>
+  )}
+</div>
         {hunters.length === 0 ? (
           <p>Nenhum caçador foi criado nesta campanha.</p>
         ) : (

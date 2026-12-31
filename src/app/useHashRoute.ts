@@ -14,6 +14,7 @@ export type AppRoute =
   | SectionId
   | 'demo'
   | `campanha:${string}`
+  | `inventario:${string}`
   | `catalogo-item:${string}`
   | `entrar:${string}`;
 
@@ -37,6 +38,12 @@ export function useHashRoute(): AppRoute {
 
   if (campanha) {
     return `campanha:${campanha[1]}`;
+  }
+
+  const inventario = hash.match(/^#\/inventario\/([a-f0-9-]+)$/i);
+
+  if (inventario) {
+    return `inventario:${inventario[1]}`;
   }
 
   const itemCatalogo = hash.match(/^#\/catalogo\/item\/([^/]+)$/);

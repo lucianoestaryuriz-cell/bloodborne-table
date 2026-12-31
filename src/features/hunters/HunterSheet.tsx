@@ -28,6 +28,7 @@ import { SheetWindow } from '../../ui/SheetWindow';
 import { Tabs } from '../../ui/Tabs';
 import { TextField, NumberField, TextAreaField } from '../../ui/fields';
 import { ImageSlot } from '../../ui/ImageSlot';
+import { Inventory } from '../inventory/Inventory';
 
 import {
   BicepsFlexed,
@@ -44,6 +45,7 @@ type Props = {
   onSave: (hunter: HunterRecord) => Promise<void>;
   onClose: () => void;
   readOnly?: boolean;
+  isNew?: boolean;
 };
 
 type AttributeName = (typeof ATTRIBUTE_NAMES)[number];
@@ -312,6 +314,7 @@ export function HunterSheet({
   onSave,
   onClose,
   readOnly = false,
+  isNew = false,
 }: Props) {
   const [draft, setDraft] = useState<HunterRecord>(() =>
     structuredClone(hunter),
@@ -348,6 +351,13 @@ export function HunterSheet({
 
   const automaticAbilities = getAutomaticHunterAbilities(draft);
   const automaticEquipment = getAutomaticHunterEquipment(draft);
+
+  console.log('DEBUG KIT INICIAL:', {
+  classeSelecionada: draft.system.identidade.classe,
+  classeEncontrada: selectedClass?.name,
+  equipamentosDaClasse: selectedClass?.equipamentos,
+  equipamentosGerados: automaticEquipment,
+});
 
   async function handleAutomaticEquipmentImage(
     equipmentId: string,
@@ -2019,10 +2029,11 @@ className={`recurso-cacador-progresso vida ${
 
     {
       id: 'biografia',
-      label: 'Biografia',
+      label: 'Biografia', 
       content: (
         <fieldset disabled={readOnly} className="ficha-readonly">
           <Panel title="Histórico" variant="simples">
+            
             {draft.system.historico.map((entry, index) => (
               <Panel
                 key={index}
@@ -2191,6 +2202,18 @@ className={`recurso-cacador-progresso vida ${
         </fieldset>
       ),
     },
+
+    {
+      id: 'inventario',
+      label: 'Inventário',
+      content: (
+        <Inventory
+          hunterId={hunter.id}
+          readOnly={readOnly}
+          initialEquipment={automaticEquipment}
+        />
+      ),
+    },
   ];
 
   return (
@@ -2202,7 +2225,11 @@ className={`recurso-cacador-progresso vida ${
       >
         <Tabs
           label="Abas da ficha do caçador"
-          tabs={tabs}
+          tabs={tabs.filter((tab) =>
+  isNew
+    ? tab.id !== 'inventario'
+    : tab.id !== 'equipamentos',
+)}
         />
 
         {error && (

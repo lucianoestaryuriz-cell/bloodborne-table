@@ -7,7 +7,7 @@ export function SideMenu({
 }: {
   current: SectionId | 'demo';
 }) {
-  const { hasMasterAccess, loading } = useCampaign();
+  const { hasMasterAccess, loading, campaignId } = useCampaign();
 
   const visibleSections = sections.filter((section) => {
     if (section.id === 'painel' || section.id === 'mapas') {
@@ -25,16 +25,24 @@ export function SideMenu({
       </p>
 
       <ul>
-        {visibleSections.map((s) => (
-          <li key={s.id}>
-            <a
-              href={`#/${s.id}`}
-              aria-current={s.id === current ? 'page' : undefined}
-            >
-              {s.label}
-            </a>
-          </li>
-        ))}
+        {visibleSections.map((s) => {
+          const isActive = current === s.id;
+
+          return (
+            <li key={s.id}>
+              <a
+                href={
+                  s.id === 'inventario'
+                    ? `#/inventario/${campaignId}`
+                    : `#/${s.id}`
+                }
+                aria-current={isActive ? 'page' : undefined}
+              >
+                {s.label}
+              </a>
+            </li>
+          );
+        })}
       </ul>
     </nav>
   );

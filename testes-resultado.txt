@@ -1,0 +1,611 @@
+﻿
+> bloodborne-table@0.1.0 test
+> vitest run --reporter=verbose
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90mC:/Users/joihh/OneDrive/Desktop/bloodborne-table[39m
+
+ [31m├ù[39m tests/navigation.test.tsx[2m > [22mnavega├º├úo[2m > [22mabre as nove se├º├Áes e marca a atual[32m 37[2mms[22m[39m
+[31m   ÔåÆ expected [ { id: 'painel', ÔÇª(1) }, ÔÇª(4) ] to have a length of 9 but got 5[39m
+ [31m├ù[39m tests/navigation.test.tsx[2m > [22mnavega├º├úo[2m > [22mmant├®m a se├º├úo do endere├ºo ao montar de novo[32m 213[2mms[22m[39m
+[31m   ÔåÆ Unable to find an accessible element with the role "heading"
+
+Here are the accessible roles:
+
+  main:
+
+  Name "":
+  [36m<main[31m
+    [33mclass[31m=[32m"auth"[31m
+  [36m/>[31m
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  [36m<p />[31m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<body>[31m
+  [36m<div />[31m
+  [36m<div>[31m
+    [36m<main[31m
+      [33mclass[31m=[32m"auth"[31m
+    [36m>[31m
+      [36m<p>[31m
+        [0mPreparando a pr├│xima ca├ºada...[0m
+      [36m</p>[31m
+    [36m</main>[31m
+  [36m</div>[31m
+[36m</body>[31m[39m
+ [31m├ù[39m tests/navigation.test.tsx[2m > [22mnavega├º├úo[2m > [22musa o Painel para endere├ºo desconhecido[32m 20[2mms[22m[39m
+[31m   ÔåÆ Unable to find an accessible element with the role "heading"
+
+Here are the accessible roles:
+
+  main:
+
+  Name "":
+  [36m<main[31m
+    [33mclass[31m=[32m"auth"[31m
+  [36m/>[31m
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  [36m<p />[31m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<body>[31m
+  [36m<div>[31m
+    [36m<main[31m
+      [33mclass[31m=[32m"auth"[31m
+    [36m>[31m
+      [36m<p>[31m
+        [0mPreparando a pr├│xima ca├ºada...[0m
+      [36m</p>[31m
+    [36m</main>[31m
+  [36m</div>[31m
+[36m</body>[31m[39m
+ [31m├ù[39m tests/navigation.test.tsx[2m > [22mnavega├º├úo[2m > [22mo link de pular leva o foco ao conte├║do sem trocar a se├º├úo[32m 101[2mms[22m[39m
+[31m   ÔåÆ expected <input autocomplete="email" ÔÇª(3)></input> to be <main class="auth">ÔÇª(1)</main> // Object.is equality[39m
+ [32mÔ£ô[39m tests/components.test.tsx[2m > [22mcomponentes[2m > [22mjanela fecha pelo bot├úo e por Esc[32m 296[2mms[22m[39m
+ [32mÔ£ô[39m tests/components.test.tsx[2m > [22mcomponentes[2m > [22mpainel usa o t├¡tulo como nome[32m 11[2mms[22m[39m
+ [32mÔ£ô[39m tests/bloco3.test.tsx[2m > [22mbloco 3[2m > [22mo primeiro Esc sai do campo sem perder dados; o segundo fecha[33m 648[2mms[22m[39m
+ [31m├ù[39m tests/bloco3.test.tsx[2m > [22mbloco 3[2m > [22mfechar e reabrir a demonstra├º├úo mant├®m o texto e devolve o foco[32m 20[2mms[22m[39m
+[31m   ÔåÆ Unable to find a label with the text of: Biografia
+
+Ignored nodes: comments, script, style
+[36m<body>[31m
+  [36m<div>[31m
+    [36m<main[31m
+      [33mclass[31m=[32m"auth"[31m
+    [36m>[31m
+      [36m<p>[31m
+        [0mPreparando a pr├│xima ca├ºada...[0m
+      [36m</p>[31m
+    [36m</main>[31m
+  [36m</div>[31m
+[36m</body>[31m[39m
+ [31m├ù[39m tests/bloco3.test.tsx[2m > [22mbloco 3[2m > [22mleva o foco ao t├¡tulo s├│ ao trocar de se├º├úo[32m 11[2mms[22m[39m
+[31m   ÔåÆ Unable to find an accessible element with the role "link" and name "Mapas"
+
+Here are the accessible roles:
+
+  main:
+
+  Name "":
+  [36m<main[31m
+    [33mclass[31m=[32m"auth"[31m
+  [36m/>[31m
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  [36m<p />[31m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<body>[31m
+  [36m<div>[31m
+    [36m<main[31m
+      [33mclass[31m=[32m"auth"[31m
+    [36m>[31m
+      [36m<p>[31m
+        [0mPreparando a pr├│xima ca├ºada...[0m
+      [36m</p>[31m
+    [36m</main>[31m
+  [36m</div>[31m
+[36m</body>[31m[39m
+ [31m├ù[39m tests/bloco3.test.tsx[2m > [22mbloco 3[2m > [22mfalha no conte├║do mant├®m o menu e permite recuperar[32m 10[2mms[22m[39m
+[31m   ÔåÆ Unable to find an accessible element with the role "alert"
+
+Here are the accessible roles:
+
+  main:
+
+  Name "":
+  [36m<main[31m
+    [33mclass[31m=[32m"auth"[31m
+  [36m/>[31m
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  [36m<p />[31m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<body>[31m
+  [36m<div>[31m
+    [36m<main[31m
+      [33mclass[31m=[32m"auth"[31m
+    [36m>[31m
+      [36m<p>[31m
+        [0mPreparando a pr├│xima ca├ºada...[0m
+      [36m</p>[31m
+    [36m</main>[31m
+  [36m</div>[31m
+[36m</body>[31m[39m
+ [32mÔ£ô[39m tests/bloco3.test.tsx[2m > [22mbloco 3[2m > [22mas fontes cobrem os caracteres do portugu├¬s[32m 2[2mms[22m[39m
+ [32mÔ£ô[39m tests/components.test.tsx[2m > [22mcomponentes[2m > [22mabas respondem a setas, Home e End[32m 252[2mms[22m[39m
+ [32mÔ£ô[39m tests/components.test.tsx[2m > [22mcomponentes[2m > [22mcampo liga r├│tulo, ajuda e erro; inst├óncias n├úo repetem id[32m 9[2mms[22m[39m
+ [32mÔ£ô[39m tests/components.test.tsx[2m > [22mcomponentes[2m > [22matributo mostra o modificador ou um tra├ºo[32m 19[2mms[22m[39m
+ [32mÔ£ô[39m tests/components.test.tsx[2m > [22mcomponentes[2m > [22mrecurso limita 30 de 24[32m 14[2mms[22m[39m
+ [32mÔ£ô[39m tests/components.test.tsx[2m > [22mcomponentes[2m > [22mrecurso limita -3 de 24[32m 5[2mms[22m[39m
+ [32mÔ£ô[39m tests/components.test.tsx[2m > [22mcomponentes[2m > [22mrecurso limita 5 de 0[32m 4[2mms[22m[39m
+ [32mÔ£ô[39m tests/components.test.tsx[2m > [22mcomponentes[2m > [22mrecurso limita NaN de 24[32m 5[2mms[22m[39m
+ [32mÔ£ô[39m tests/components.test.tsx[2m > [22mcomponentes[2m > [22mimagem ausente ou quebrada mostra o espa├ºo reservado[32m 14[2mms[22m[39m
+ [31m├ù[39m tests/components.test.tsx[2m > [22mcomponentes[2m > [22mrota de desenvolvimento abre a demonstra├º├úo sem d├®cimo item no menu[32m 52[2mms[22m[39m
+[31m   ÔåÆ Unable to find an accessible element with the role "navigation"
+
+Here are the accessible roles:
+
+  main:
+
+  Name "":
+  [36m<main[31m
+    [33mclass[31m=[32m"auth"[31m
+  [36m/>[31m
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  [36m<p />[31m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<body>[31m
+  [36m<div>[31m
+    [36m<main[31m
+      [33mclass[31m=[32m"auth"[31m
+    [36m>[31m
+      [36m<p>[31m
+        [0mPreparando a pr├│xima ca├ºada...[0m
+      [36m</p>[31m
+    [36m</main>[31m
+  [36m</div>[31m
+[36m</body>[31m[39m
+ [32mÔ£ô[39m tests/database.test.ts[2m > [22mc├│pias independentes de campanha[2m > [22mmant├®m a criatura independente do modelo original[32m 30[2mms[22m[39m
+ [32mÔ£ô[39m tests/database.test.ts[2m > [22mc├│pias independentes de campanha[2m > [22mmant├®m o NPC independente do modelo original[32m 7[2mms[22m[39m
+ [32mÔ£ô[39m tests/modifier.test.ts[2m > [22mmodificador[2m > [22matributo 6 tem modificador -2[32m 3[2mms[22m[39m
+ [32mÔ£ô[39m tests/modifier.test.ts[2m > [22mmodificador[2m > [22matributo 7 tem modificador -2[32m 0[2mms[22m[39m
+ [32mÔ£ô[39m tests/modifier.test.ts[2m > [22mmodificador[2m > [22matributo 8 tem modificador -1[32m 0[2mms[22m[39m
+ [32mÔ£ô[39m tests/modifier.test.ts[2m > [22mmodificador[2m > [22matributo 9 tem modificador -1[32m 0[2mms[22m[39m
+ [32mÔ£ô[39m tests/modifier.test.ts[2m > [22mmodificador[2m > [22matributo 10 tem modificador 0[32m 0[2mms[22m[39m
+ [32mÔ£ô[39m tests/modifier.test.ts[2m > [22mmodificador[2m > [22matributo 11 tem modificador 0[32m 0[2mms[22m[39m
+ [32mÔ£ô[39m tests/modifier.test.ts[2m > [22mmodificador[2m > [22matributo 12 tem modificador 1[32m 0[2mms[22m[39m
+ [32mÔ£ô[39m tests/modifier.test.ts[2m > [22mmodificador[2m > [22matributo 13 tem modificador 1[32m 0[2mms[22m[39m
+ [32mÔ£ô[39m tests/modifier.test.ts[2m > [22mmodificador[2m > [22matributo 14 tem modificador 2[32m 0[2mms[22m[39m
+ [32mÔ£ô[39m tests/modifier.test.ts[2m > [22mmodificador[2m > [22matributo 15 tem modificador 2[32m 0[2mms[22m[39m
+ [32mÔ£ô[39m tests/modifier.test.ts[2m > [22mmodificador[2m > [22matributo 16 tem modificador 3[32m 0[2mms[22m[39m
+ [32mÔ£ô[39m tests/modifier.test.ts[2m > [22mmodificador[2m > [22matributo 17 tem modificador 3[32m 0[2mms[22m[39m
+ [32mÔ£ô[39m tests/modifier.test.ts[2m > [22mmodificador[2m > [22matributo 18 tem modificador 4[32m 0[2mms[22m[39m
+ [32mÔ£ô[39m tests/modifier.test.ts[2m > [22mmodificador[2m > [22matributo 19 tem modificador 4[32m 0[2mms[22m[39m
+ [32mÔ£ô[39m tests/modifier.test.ts[2m > [22mmodificador[2m > [22matributo 20 tem modificador 5[32m 0[2mms[22m[39m
+ [32mÔ£ô[39m tests/modifier.test.ts[2m > [22mmodificador[2m > [22mrejeita 5[32m 0[2mms[22m[39m
+ [32mÔ£ô[39m tests/modifier.test.ts[2m > [22mmodificador[2m > [22mrejeita 21[32m 0[2mms[22m[39m
+ [32mÔ£ô[39m tests/modifier.test.ts[2m > [22mmodificador[2m > [22mrejeita 10.5[32m 0[2mms[22m[39m
+ [32mÔ£ô[39m tests/modifier.test.ts[2m > [22mmodificador[2m > [22mrejeita NaN[32m 0[2mms[22m[39m
+npm.cmd : 
+No linha:1 caractere:1
++ npm.cmd test -- --reporter=verbose 2>&1 | Out-File -Encoding utf8 tes ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[31mÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»[39m[1m[41m Failed Tests 8 [49m[22m[31mÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»[39m
+
+[41m[1m FAIL [22m[49m tests/bloco3.test.tsx[2m > [22mbloco 3[2m > [22mfechar e reabrir a demonstra├º├úo mant├®m o texto e devolve o 
+foco
+[31m[1mTestingLibraryElementError[22m: Unable to find a label with the text of: Biografia
+
+Ignored nodes: comments, script, style
+[36m<body>[31m
+  [36m<div>[31m
+    [36m<main[31m
+      [33mclass[31m=[32m"auth"[31m
+    [36m>[31m
+      [36m<p>[31m
+        [0mPreparando a pr├│xima ca├ºada...[0m
+      [36m</p>[31m
+    [36m</main>[31m
+  [36m</div>[31m
+[36m</body>[31m[39m
+[90m [2mÔØ»[22m Object.getElementError node_modules/@testing-library/dom/dist/config.js:[2m37:19[22m[39m
+[90m [2mÔØ»[22m getAllByLabelText node_modules/@testing-library/dom/dist/queries/label-text.js:[2m111:38[22m[39m
+[90m [2mÔØ»[22m node_modules/@testing-library/dom/dist/query-helpers.js:[2m52:17[22m[39m
+[90m [2mÔØ»[22m node_modules/@testing-library/dom/dist/query-helpers.js:[2m95:19[22m[39m
+[36m [2mÔØ»[22m tests/bloco3.test.tsx:[2m41:28[22m[39m
+    [90m 39|[39m     window[33m.[39mlocation[33m.[39mhash [33m=[39m [32m'#/dev/componentes'[39m[33m;[39m
+    [90m 40|[39m     [34mrender[39m([33m<[39m[33mApp[39m [33m/[39m[33m>[39m)[33m;[39m
+    [90m 41|[39m     await user.type(screen.getByLabelText('Biografia'), 'Ca├ºador de S├úÔÇª
+    [90m   |[39m                            [31m^[39m
+    [90m 42|[39m     [35mawait[39m user[33m.[39m[34mkeyboard[39m([32m'{Escape}{Escape}'[39m)[33m;[39m
+    [90m 43|[39m     [35mconst[39m reopen [33m=[39m screen[33m.[39m[34mgetByRole[39m([32m'button'[39m[33m,[39m { 
+name[33m:[39m [32m'Abrir ficha'[39m })[33m;[39m
+
+[31m[2mÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»[1/8]ÔÄ»[22m[39m
+
+[41m[1m FAIL [22m[49m tests/bloco3.test.tsx[2m > [22mbloco 3[2m > [22mleva o foco ao t├¡tulo s├│ ao trocar de se├º├úo
+[31m[1mTestingLibraryElementError[22m: Unable to find an accessible element with the role "link" and name "Mapas"
+
+Here are the accessible roles:
+
+  main:
+
+  Name "":
+  [36m<main[31m
+    [33mclass[31m=[32m"auth"[31m
+  [36m/>[31m
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  [36m<p />[31m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<body>[31m
+  [36m<div>[31m
+    [36m<main[31m
+      [33mclass[31m=[32m"auth"[31m
+    [36m>[31m
+      [36m<p>[31m
+        [0mPreparando a pr├│xima ca├ºada...[0m
+      [36m</p>[31m
+    [36m</main>[31m
+  [36m</div>[31m
+[36m</body>[31m[39m
+[90m [2mÔØ»[22m Object.getElementError node_modules/@testing-library/dom/dist/config.js:[2m37:19[22m[39m
+[90m [2mÔØ»[22m node_modules/@testing-library/dom/dist/query-helpers.js:[2m76:38[22m[39m
+[90m [2mÔØ»[22m node_modules/@testing-library/dom/dist/query-helpers.js:[2m52:17[22m[39m
+[90m [2mÔØ»[22m node_modules/@testing-library/dom/dist/query-helpers.js:[2m95:19[22m[39m
+[36m [2mÔØ»[22m tests/bloco3.test.tsx:[2m54:29[22m[39m
+    [90m 52|[39m     [34mrender[39m([33m<[39m[33mApp[39m [33m/[39m[33m>[39m)[33m;[39m
+    [90m 53|[39m     [34mexpect[39m([34mfocused[39m())[33m.[39m[34mtoBe[39m(document[33m.[39mbody)[33m;[39m
+    [90m 54|[39m     [35mawait[39m user[33m.[39m[34mclick[39m(screen[33m.[39m[34mgetByRole[39m([32m'link'[39m[33m,[39m { 
+name[33m:[39m [32m'Mapas'[39m }))[33m;[39m
+    [90m   |[39m                             [31m^[39m
+    [90m 55|[39m     const heading = await screen.findByRole('heading', { level: 1, namÔÇª
+    [90m 56|[39m     [34mexpect[39m([34mfocused[39m())[33m.[39m[34mtoBe[39m(heading)[33m;[39m
+
+[31m[2mÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»[2/8]ÔÄ»[22m[39m
+
+[41m[1m FAIL [22m[49m tests/bloco3.test.tsx[2m > [22mbloco 3[2m > [22mfalha no conte├║do mant├®m o menu e permite recuperar
+[31m[1mTestingLibraryElementError[22m: Unable to find an accessible element with the role "alert"
+
+Here are the accessible roles:
+
+  main:
+
+  Name "":
+  [36m<main[31m
+    [33mclass[31m=[32m"auth"[31m
+  [36m/>[31m
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  [36m<p />[31m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<body>[31m
+  [36m<div>[31m
+    [36m<main[31m
+      [33mclass[31m=[32m"auth"[31m
+    [36m>[31m
+      [36m<p>[31m
+        [0mPreparando a pr├│xima ca├ºada...[0m
+      [36m</p>[31m
+    [36m</main>[31m
+  [36m</div>[31m
+[36m</body>[31m[39m
+[90m [2mÔØ»[22m Object.getElementError node_modules/@testing-library/dom/dist/config.js:[2m37:19[22m[39m
+[90m [2mÔØ»[22m node_modules/@testing-library/dom/dist/query-helpers.js:[2m76:38[22m[39m
+[90m [2mÔØ»[22m node_modules/@testing-library/dom/dist/query-helpers.js:[2m52:17[22m[39m
+[90m [2mÔØ»[22m node_modules/@testing-library/dom/dist/query-helpers.js:[2m95:19[22m[39m
+[36m [2mÔØ»[22m tests/bloco3.test.tsx:[2m64:19[22m[39m
+    [90m 62|[39m     broken[33m.[39mon [33m=[39m [35mtrue[39m[33m;[39m
+    [90m 63|[39m     [34mrender[39m([33m<[39m[33mApp[39m [33m/[39m[33m>[39m)[33m;[39m
+    [90m 64|[39m     [34mexpect[39m(screen[33m.[39m[34mgetByRole[39m([32m'alert'[39m))[33m.[39m[34mtoBeTruthy[39m()[33m;[39m
+    [90m   |[39m                   [31m^[39m
+    [90m 65|[39m     expect(screen.getByRole('navigation').querySelectorAll('a')).toHavÔÇª
+    [90m 66|[39m     [35mawait[39m user[33m.[39m[34mclick[39m(screen[33m.[39m[34mgetByRole[39m([32m'link'[39m[33m,[39m { 
+name[33m:[39m [32m'NPCs'[39m }))[33m;[39m
+
+[31m[2mÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»[3/8]ÔÄ»[22m[39m
+
+[41m[1m FAIL [22m[49m tests/components.test.tsx[2m > [22mcomponentes[2m > [22mrota de desenvolvimento abre a demonstra├º├úo sem 
+d├®cimo item no menu
+[31m[1mTestingLibraryElementError[22m: Unable to find an accessible element with the role "navigation"
+
+Here are the accessible roles:
+
+  main:
+
+  Name "":
+  [36m<main[31m
+    [33mclass[31m=[32m"auth"[31m
+  [36m/>[31m
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  [36m<p />[31m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<body>[31m
+  [36m<div>[31m
+    [36m<main[31m
+      [33mclass[31m=[32m"auth"[31m
+    [36m>[31m
+      [36m<p>[31m
+        [0mPreparando a pr├│xima ca├ºada...[0m
+      [36m</p>[31m
+    [36m</main>[31m
+  [36m</div>[31m
+[36m</body>[31m[39m
+[90m [2mÔØ»[22m Object.getElementError node_modules/@testing-library/dom/dist/config.js:[2m37:19[22m[39m
+[90m [2mÔØ»[22m node_modules/@testing-library/dom/dist/query-helpers.js:[2m76:38[22m[39m
+[90m [2mÔØ»[22m node_modules/@testing-library/dom/dist/query-helpers.js:[2m52:17[22m[39m
+[90m [2mÔØ»[22m node_modules/@testing-library/dom/dist/query-helpers.js:[2m95:19[22m[39m
+[36m [2mÔØ»[22m tests/components.test.tsx:[2m76:19[22m[39m
+    [90m 74|[39m     window[33m.[39mlocation[33m.[39mhash [33m=[39m [32m'#/dev/componentes'[39m[33m;[39m
+    [90m 75|[39m     [34mrender[39m([33m<[39m[33mApp[39m [33m/[39m[33m>[39m)[33m;[39m
+    [90m 76|[39m     expect(screen.getByRole('navigation').querySelectorAll('a')).toHavÔÇª
+    [90m   |[39m                   [31m^[39m
+    [90m 77|[39m     await user.click(screen.getByRole('button', { name: 'Fechar ficha'ÔÇª
+    [90m 78|[39m     expect(document.activeElement).toBe(screen.getByRole('button', { nÔÇª
+
+[31m[2mÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»[4/8]ÔÄ»[22m[39m
+
+[41m[1m FAIL [22m[49m tests/navigation.test.tsx[2m > [22mnavega├º├úo[2m > [22mabre as nove se├º├Áes e marca a atual
+[31m[1mAssertionError[22m: expected [ { id: 'painel', ÔÇª(1) }, ÔÇª(4) ] to have a length of 9 but got 5[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 9[39m
+[31m+ 5[39m
+
+[36m [2mÔØ»[22m tests/navigation.test.tsx:[2m14:22[22m[39m
+    [90m 12|[39m     [35mconst[39m user [33m=[39m userEvent[33m.[39m[34msetup[39m()[33m;[39m
+    [90m 13|[39m     [34mrender[39m([33m<[39m[33mApp[39m [33m/[39m[33m>[39m)[33m;[39m
+    [90m 14|[39m     [34mexpect[39m(sections)[33m.[39m[34mtoHaveLength[39m([34m9[39m)[33m;[39m
+    [90m   |[39m                      [31m^[39m
+    [90m 15|[39m     [35mfor[39m ([35mconst[39m s [35mof[39m sections) {
+    [90m 16|[39m       [35mawait[39m user[33m.[39m[34mclick[39m([34mlink[39m(s[33m.[39mlabel))[33m;[39m
+
+[31m[2mÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»[5/8]ÔÄ»[22m[39m
+
+[41m[1m FAIL [22m[49m tests/navigation.test.tsx[2m > [22mnavega├º├úo[2m > [22mmant├®m a se├º├úo do endere├ºo ao montar de novo
+[31m[1mTestingLibraryElementError[22m: Unable to find an accessible element with the role "heading"
+
+Here are the accessible roles:
+
+  main:
+
+  Name "":
+  [36m<main[31m
+    [33mclass[31m=[32m"auth"[31m
+  [36m/>[31m
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  [36m<p />[31m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<body>[31m
+  [36m<div />[31m
+  [36m<div>[31m
+    [36m<main[31m
+      [33mclass[31m=[32m"auth"[31m
+    [36m>[31m
+      [36m<p>[31m
+        [0mPreparando a pr├│xima ca├ºada...[0m
+      [36m</p>[31m
+    [36m</main>[31m
+  [36m</div>[31m
+[36m</body>[31m[39m
+[90m [2mÔØ»[22m Object.getElementError node_modules/@testing-library/dom/dist/config.js:[2m37:19[22m[39m
+[90m [2mÔØ»[22m node_modules/@testing-library/dom/dist/query-helpers.js:[2m76:38[22m[39m
+[90m [2mÔØ»[22m node_modules/@testing-library/dom/dist/query-helpers.js:[2m52:17[22m[39m
+[90m [2mÔØ»[22m node_modules/@testing-library/dom/dist/query-helpers.js:[2m95:19[22m[39m
+[36m [2mÔØ»[22m title tests/navigation.test.tsx:[2m7:28[22m[39m
+    [90m  5|[39m [35mimport[39m { sections } [35mfrom[39m [32m'../src/app/sections'[39m[33m;[39m
+    [90m  6|[39m
+    [90m  7|[39m const title = () => screen.getByRole('heading', { level: 1 }).textContÔÇª
+    [90m   |[39m                            [31m^[39m
+    [90m  8|[39m const link = (name: string) => within(screen.getByRole('navigation')).ÔÇª
+    [90m  9|[39m
+[90m [2mÔØ»[22m tests/navigation.test.tsx:[2m26:12[22m[39m
+
+[31m[2mÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»[6/8]ÔÄ»[22m[39m
+
+
+[41m[1m FAIL [22m[49m tests/navigation.test.tsx[2m > [22mnavega├º├úo[2m > [22musa o Painel para endere├ºo desconhecido
+[31m[1mTestingLibraryElementError[22m: Unable to find an accessible element with the role "heading"
+
+Here are the accessible roles:
+
+  main:
+
+  Name "":
+  [36m<main[31m
+    [33mclass[31m=[32m"auth"[31m
+  [36m/>[31m
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  [36m<p />[31m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<body>[31m
+  [36m<div>[31m
+    [36m<main[31m
+      [33mclass[31m=[32m"auth"[31m
+    [36m>[31m
+      [36m<p>[31m
+        [0mPreparando a pr├│xima ca├ºada...[0m
+      [36m</p>[31m
+    [36m</main>[31m
+  [36m</div>[31m
+[36m</body>[31m[39m
+[90m [2mÔØ»[22m Object.getElementError node_modules/@testing-library/dom/dist/config.js:[2m37:19[22m[39m
+[90m [2mÔØ»[22m node_modules/@testing-library/dom/dist/query-helpers.js:[2m76:38[22m[39m
+[90m [2mÔØ»[22m node_modules/@testing-library/dom/dist/query-helpers.js:[2m52:17[22m[39m
+[90m [2mÔØ»[22m node_modules/@testing-library/dom/dist/query-helpers.js:[2m95:19[22m[39m
+[36m [2mÔØ»[22m title tests/navigation.test.tsx:[2m7:28[22m[39m
+    [90m  5|[39m [35mimport[39m { sections } [35mfrom[39m [32m'../src/app/sections'[39m[33m;[39m
+    [90m  6|[39m
+    [90m  7|[39m const title = () => screen.getByRole('heading', { level: 1 }).textContÔÇª
+    [90m   |[39m                            [31m^[39m
+    [90m  8|[39m const link = (name: string) => within(screen.getByRole('navigation')).ÔÇª
+    [90m  9|[39m
+[90m [2mÔØ»[22m tests/navigation.test.tsx:[2m32:12[22m[39m
+
+[31m[2mÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»[7/8]ÔÄ»[22m[39m
+
+[41m[1m FAIL [22m[49m tests/navigation.test.tsx[2m > [22mnavega├º├úo[2m > [22mo link de pular leva o foco ao conte├║do sem trocar a 
+se├º├úo
+[31m[1mAssertionError[22m: expected <input autocomplete="email" ÔÇª(3)></input> to be <main class="auth">ÔÇª(1)</main> // Object.is 
+equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- <main[39m
+[32m-   class="auth"[39m
+[32m- >[39m
+[32m-   <section[39m
+[32m-     class="painel auth-painel"[39m
+[32m-   >[39m
+[32m-     <p[39m
+[32m-       class="auth-marca"[39m
+[32m-     >[39m
+[32m-       Bloodborne Table[39m
+[32m-     </p>[39m
+[32m-     <h1>[39m
+[32m-       Retornar ├á ca├ºada[39m
+[32m-     </h1>[39m
+[32m-     <p>[39m
+[32m-       Entre em sua conta para acessar sua campanha.[39m
+[32m-     </p>[39m
+[32m-     <form>[39m
+[32m-       <label[39m
+[32m-         class="campo"[39m
+[32m-       >[39m
+[32m-         E-mail[39m
+[2m  <input[22m
+[2m    autocomplete="email"[22m
+[2m    required=""[22m
+[2m    type="email"[22m
+[32m-           value=""[39m
+[32m-         />[39m
+[32m-       </label>[39m
+[32m-       <label[39m
+[32m-         class="campo"[39m
+[32m-       >[39m
+[32m-         Senha[39m
+[32m-         <input[39m
+[32m-           autocomplete="current-password"[39m
+[32m-           minlength="6"[39m
+[32m-           required=""[39m
+[32m-           type="password"[39m
+[2m    value=""[22m
+[2m  />[22m
+[32m-         <small>[39m
+[32m-           M├¡nimo de 6 caracteres.[39m
+[32m-         </small>[39m
+[32m-       </label>[39m
+[32m-       <button[39m
+[32m-         class="botao"[39m
+[32m-         type="submit"[39m
+[32m-       >[39m
+[32m-         Entrar[39m
+[32m-       </button>[39m
+[32m-     </form>[39m
+[32m-     <div[39m
+[32m-       class="auth-alternar"[39m
+[32m-     >[39m
+[32m-       <p>[39m
+[32m-         Ainda n├úo tem conta?[39m
+[32m-          [39m
+[32m-         <button[39m
+[32m-           type="button"[39m
+[32m-         >[39m
+[32m-           Criar conta[39m
+[32m-         </button>[39m
+[32m-       </p>[39m
+[32m-     </div>[39m
+[32m-   </section>[39m
+[32m- </main>[39m
+
+[36m [2mÔØ»[22m tests/navigation.test.tsx:[2m41:36[22m[39m
+    [90m 39|[39m     [35mawait[39m user[33m.[39m[34mtab[39m()[33m;[39m
+    [90m 40|[39m     [35mawait[39m user[33m.[39m[34mkeyboard[39m([32m'{Enter}'[39m)[33m;[39m
+    [90m 41|[39m     
+[34mexpect[39m(document[33m.[39mactiveElement)[33m.[39m[34mtoBe[39m(screen[33m.[39m[34mgetByRole[39m([32m'main'[39m))[33m;[39m
+    [90m   |[39m                                    [31m^[39m
+    [90m 42|[39m     [34mexpect[39m([34mtitle[39m())[33m.[39m[34mtoBe[39m([32m'NPCs'[39m)[33m;[39m
+    [90m 43|[39m   })[33m;[39m
+
+[31m[2mÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»ÔÄ»[8/8]ÔÄ»[22m[39m
+
+[2m Test Files [22m [1m[31m3 failed[39m[22m[2m | [22m[1m[32m2 passed[39m[22m[90m (5)[39m
+[2m      Tests [22m [1m[31m8 failed[39m[22m[2m | [22m[1m[32m33 passed[39m[22m[90m (41)[39m
+[2m   Start at [22m 00:47:37
+[2m   Duration [22m 5.85s[2m (environment 50%, import 17%, setup 17%, tests 13%, transform 2%)[22m
+
+[2mEnvironment [22m [33mjsdom was created 5 times[39m[2m ┬À 6.86s total, 50% of tracked time[22m
+[2m            [22m [2mcreate it once per worker with [22m[33mpool: 'vmThreads'[39m[2m (keeps per-file isolation) or [22m[33misolate: false[39m[2m (shares it across files)[22m
+[2m            [22m [2mlearn more: https://vitest.dev/guide/improving-performance#test-environments[22m
+

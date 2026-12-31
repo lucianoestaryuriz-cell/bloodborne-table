@@ -131,3 +131,137 @@ describe('cópias independentes de campanha', () => {
     expect(await instance?.portrait?.text()).toBe('retrato NPC');
   });
 });
+
+describe('estrutura do banco de dados v6', () => {
+  const tabelasAntigas = [
+    'hunters',
+    'creatureTemplates',
+    'creatureInstances',
+    'npcTemplates',
+    'npcInstances',
+    'equipmentImages',
+    'maps',
+    'mapMarkers',
+  ];
+
+    it('mantém todos os índices compostos necessários aos serviços', () => {
+    const verificacoesCompostas = [
+      ['catalogCustomizations', '[campaignId+sourceCatalogItemId]'],
+      ['inventoryItems', '[campaignId+hunterId]'],
+      ['storageAccessRules', '[campaignId+locationId]'],
+      ['quickSlots', '[campaignId+hunterId]'],
+      ['mapCollectibles', '[campaignId+mapId]'],
+      ['mapCollectibleHistory', '[campaignId+hunterId]'],
+      ['inventoryNotifications', '[campaignId+userId]'],
+      ['syncMetadata', '[campaignId+entityType+entityId]'],
+      ['syncMetadata', '[campaignId+status]'],
+    ] as const;
+
+    for (const [tabelaNome, indiceNome] of verificacoesCompostas) {
+      const tabela = db.table(tabelaNome);
+      const indices = tabela.schema.indexes.map(
+        (index) => index.name,
+      );
+
+      expect(
+        indices,
+        `Índice ${indiceNome} ausente na tabela ${tabelaNome}`,
+      ).toContain(indiceNome);
+    }
+  });
+
+  const tabelasInventario = [
+    'inventoryRecords',
+    'catalogItems',
+    'catalogCustomizations',
+    'inventoryItems',
+    'equipmentLoadouts',
+    'weaponDetails',
+    'attireDetails',
+    'runeDetails',
+    'hunterStorages',
+    'storageAccessRules',
+    'storageOperations',
+    'quickSlots',
+    'quickSlotConfigurations',
+    'inventoryHistory',
+    'inventoryTransfers',
+    'mapCollectibles',
+    'mapCollectibleHistory',
+    'inventoryNotifications',
+    'notificationSoundSettings',
+    'syncMetadata',
+    'syncConflicts',
+    'syncDevices',
+  ];
+
+it('utiliza a versão 6 do banco de dados', () => {
+  expect(db.verno).toBe(6);
+});
+
+  it('preserva todas as tabelas anteriores', () => {
+    const tabelasRegistradas = db.tables.map((table) => table.name);
+
+    for (const tabela of tabelasAntigas) {
+      expect(tabelasRegistradas).toContain(tabela);
+    }
+  });
+
+  it('registra todas as tabelas novas do inventário', () => {
+    const tabelasRegistradas = db.tables.map((table) => table.name);
+
+    for (const tabela of tabelasInventario) {
+      expect(tabelasRegistradas).toContain(tabela);
+    }
+  });
+
+  it('não possui nomes de tabelas duplicados', () => {
+    const nomes = db.tables.map((table) => table.name);
+
+    expect(new Set(nomes).size).toBe(nomes.length);
+  });
+
+it('mantém as chaves primárias corretas das tabelas novas', () => {
+  for (const nome of tabelasInventario) {
+    const tabela = db.table(nome);
+
+    const chaveEsperada =
+      nome === 'notificationSoundSettings' ? 'userId' : 'id';
+
+    expect(tabela.schema.primKey.name).toBe(chaveEsperada);
+  }
+});
+
+  it('mantém os índices principais do inventário', () => {
+    const verificacoes = [
+      ['inventoryRecords', 'campaignId'],
+      ['inventoryRecords', 'hunterId'],
+      ['catalogItems', 'category'],
+      ['catalogItems', 'status'],
+      ['inventoryItems', 'catalogItemId'],
+      ['inventoryItems', 'category'],
+      ['equipmentLoadouts', 'hunterId'],
+      ['weaponDetails', 'inventoryItemId'],
+      ['attireDetails', 'inventoryItemId'],
+      ['runeDetails', 'inventoryItemId'],
+      ['hunterStorages', 'hunterId'],
+      ['storageOperations', 'operationId'],
+      ['quickSlots', 'type'],
+      ['inventoryHistory', 'performedAt'],
+      ['inventoryTransfers', 'status'],
+      ['mapCollectibles', 'mapId'],
+      ['mapCollectibleHistory', 'collectedAt'],
+      ['inventoryNotifications', 'createdAt'],
+      ['syncMetadata', 'status'],
+      ['syncConflicts', 'resolvedAt'],
+      ['syncDevices', 'lastSeenAt'],
+    ] as const;
+
+    for (const [tabelaNome, indiceNome] of verificacoes) {
+      const tabela = db.table(tabelaNome);
+      const indices = tabela.schema.indexes.map((index) => index.name);
+
+      expect(indices).toContain(indiceNome);
+    }
+  });
+});

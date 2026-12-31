@@ -104,6 +104,7 @@ export function Hunters() {
   const [hunters, setHunters] = useState<HunterRecord[]>([]);
   const [name, setName] = useState('');
   const [selected, setSelected] = useState<HunterRecord | null>(null);
+  const [isNewHunter, setIsNewHunter] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
@@ -142,9 +143,10 @@ export function Hunters() {
 
       const created = updatedHunters.find((item) => item.id === id);
 
-      if (created) {
-        setSelected(created);
-      }
+    if (created) {
+      setIsNewHunter(true);
+      setSelected(created);
+    }
     } catch {
       setError('Não foi possível criar o caçador.');
     }
@@ -162,6 +164,7 @@ export function Hunters() {
     }
 
     setSelected(null);
+    setIsNewHunter(false);
     await refresh();
   }
 
@@ -251,14 +254,18 @@ export function Hunters() {
         </Panel>
       )}
 
-      {selected && (
-        <HunterSheet
-          key={selected.id}
-          hunter={selected}
-          onSave={saveHunter}
-          onClose={() => setSelected(null)}
-        />
-      )}
+{selected && (
+  <HunterSheet
+    key={selected.id}
+    hunter={selected}
+    onSave={saveHunter}
+    onClose={() => {
+      setSelected(null);
+      setIsNewHunter(false);
+    }}
+    isNew={isNewHunter}
+  />
+)}
     </div>
   );
 }

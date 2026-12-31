@@ -12,8 +12,9 @@ describe('navegação', () => {
     const user = userEvent.setup();
     render(<App />);
     expect(sections).toHaveLength(9);
-    for (const s of sections) {
-      await user.click(link(s.label));
+for (const s of sections) {
+  await screen.findByRole('link', { name: s.label });
+  await user.click(link(s.label));
       await screen.findByRole('heading', { level: 1, name: s.label });
       expect(link(s.label).getAttribute('aria-current')).toBe('page');
     }

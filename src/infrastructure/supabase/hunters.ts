@@ -1,4 +1,3 @@
-
 import type { HunterRecord } from '../../domain/hunter/hunter';
 import { supabase } from './client';
 
@@ -18,9 +17,7 @@ export async function listCampaignHunters(
     .eq('campaign_id', campaignId)
     .order('name');
 
-  if (error) {
-    throw error;
-  }
+  if (error) throw error;
 
   return (data ?? []) as CampaignHunter[];
 }
@@ -35,27 +32,20 @@ export async function createCampaignHunter(
   } = await supabase.auth.getUser();
 
   if (userError) throw userError;
-
-  if (!user) {
-    throw new Error('Você precisa estar conectado.');
-  }
+  if (!user) throw new Error('Você precisa estar conectado.');
 
   const id = crypto.randomUUID();
 
-  const { error } = await supabase
-    .from('hunters')
-    .insert({
-      id,
-      campaign_id: campaignId,
-      owner_id: user.id,
-      name: hunter.name,
-      system: hunter.system,
-      portrait_path: null,
-    });
+  const { error } = await supabase.from('hunters').insert({
+    id,
+    campaign_id: campaignId,
+    owner_id: user.id,
+    name: hunter.name,
+    system: hunter.system,
+    portrait_path: null,
+  });
 
-  if (error) {
-    throw error;
-  }
+  if (error) throw error;
 
   return id;
 }
@@ -70,10 +60,7 @@ export async function updateCampaignHunter(
   } = await supabase.auth.getUser();
 
   if (userError) throw userError;
-
-  if (!user) {
-    throw new Error('Você precisa estar conectado.');
-  }
+  if (!user) throw new Error('Você precisa estar conectado.');
 
   const { data, error } = await supabase
     .from('hunters')
@@ -107,10 +94,7 @@ export async function deleteCampaignHunter(
   } = await supabase.auth.getUser();
 
   if (userError) throw userError;
-
-  if (!user) {
-    throw new Error('Você precisa estar conectado.');
-  }
+  if (!user) throw new Error('Você precisa estar conectado.');
 
   const { data, error } = await supabase
     .from('hunters')
@@ -125,5 +109,38 @@ export async function deleteCampaignHunter(
 
   if (!data) {
     throw new Error('Não foi possível excluir esta ficha.');
+  }
+}
+
+export async function addExistingHunterToCampaign(
+  campaignId: string,
+  hunter: HunterRecord,
+): Promise<void> {
+  const {
+    data: { user },
+    error: userError,
+  } = await supabase.auth.getUser();
+
+  if (userError) throw userError;
+  if (!user) throw new Error('Você precisa estar conectado.');
+
+  const { error } = await supabase.from('hunters').insert({
+    id: hunter.id,
+    campaign_id: campaignId,
+    owner_id: user.id,
+    name: hunter.name,
+    system: hunter.system,
+    portrait_path: null,
+  });
+
+  if (error) {
+    console.error('Detalhes do erro Supabase:', {
+      code: error.code,
+      message: error.message,
+      details: error.details,
+      hint: error.hint,
+    });
+
+    throw new Error(`[${error.code}] ${error.message} ${error.details ?? ''}`);
   }
 }

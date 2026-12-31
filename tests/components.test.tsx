@@ -73,6 +73,7 @@ describe('componentes', () => {
     const user = userEvent.setup();
     window.location.hash = '#/dev/componentes';
     render(<App />);
+    await screen.findByRole('link', { name: 'Mapas' });
     expect(screen.getByRole('navigation').querySelectorAll('a')).toHaveLength(9);
     await user.click(screen.getByRole('button', { name: 'Fechar ficha' }));
     expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Abrir ficha' }));
